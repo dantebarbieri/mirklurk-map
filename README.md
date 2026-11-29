@@ -870,7 +870,8 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
   real 1.0.1.5 gameplay fixture is claimed. All 282 item, 19 nature and 46 being definitions, fonts, generated names and 404 bundled PNGs
   are unchanged. Only the game's Polish flag frame changes; that selector is not map art. The environment-data audit stamp advances without
   changing imagery, attribution or the selected two-segment spider marker. `save_player` changes VERSION to 1.0.1.5 with no grid/field
-  migration. The wiki catalog remains the previously accepted bundle until the patch's separate live publication is accepted.
+  migration. The accepted post-publication wiki refresh adds Version 1.0.1.5 to the bundled catalog and re-verifies links and image metadata
+  on 29 November 2026; all pictures, attribution and game rules remain unchanged.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
