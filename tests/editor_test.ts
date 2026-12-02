@@ -66,6 +66,19 @@ import type { FileMap } from "../src/files.ts";
 import type { Interior } from "../src/world.ts";
 
 const E = -4;
+
+Deno.test("items: Flint Axe has the game's footprint and condition, gated to 1.0.1.8", () => {
+  assertEquals(ITEMS[297], { w: 1, h: 3, stack: 1, type: 16, durability: 35 });
+  const axe = newItem(297, 1, [0, 0], undefined, "1.0.1.8");
+  assertEquals([axe.index, axe.durability, axe.rotation, axe.subParts], [297, 35, 0, []]);
+  assert(addable(297) && fitsSlot(297, 0) && !fitsSlot(297, 1));
+  assertThrows(() => newItem(297, 1, [0, 0], undefined, "1.0.1.5"), /has no Flint Axe/);
+  const p = player(empty(4, 2));
+  assertThrows(() => addItems(p, 297, 1, "1.0.1.5"), /has no Flint Axe/);
+  assertEquals(addItems(p, 297, 1, "1.0.1.8"), { added: 1, left: 0, turned: true });
+  const saved = carriedBags(p)[0].grid[0][0] as Rec;
+  assertEquals([saved.index, saved.durability, saved.sideflipped, saved.rotation], [297, 35, true, 0]);
+});
 const cell = (index: number, amount: number, X: number, Y: number, extra: Rec = {}): Rec => ({
   index,
   amount,

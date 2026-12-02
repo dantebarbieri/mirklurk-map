@@ -1,6 +1,6 @@
 # MirkMap · Mirklurk World Viewer
 
-**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.1.5**, retaining earlier save support from 0.8.1.5 onward, published at
+**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.1.8**, retaining earlier save support from 0.8.1.5 onward, published at
 **https://map.mirklurk.danteb.com**. Open a character's save folder and it shows:
 
 - the 5×5 world with every zone under its in-game name (`UI.ini [LocTitles]`) and coordinate (`A,1`–`E,5`), each explored zone drawn with
@@ -15,7 +15,7 @@
   explored entrance to see the inside, or a creature, NPC or your own marker to see hit points, attacks, a merchant's wares or your
   wellbeing, inventory and journal.
 
-It follows **Latest**, Mirklurk 1.0.1.5, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
+It follows **Latest**, Mirklurk 1.0.1.8, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
 Survivors and Grand Mother's hut) and its side quest, the Mirkfangs and The Terror, Grand Mother's magic wares, the hidden Magus realm a
 Magus' Shard opens and Magus Clay's end in it, the Storage Chest, and placeables you can flip as you place them. 0.9.1.0 added large flint
 and the Flint Dagger made from it. Each save names the version that wrote it, and MirkMap and the save editor follow it, so a 0.8.1.5 save
@@ -599,10 +599,10 @@ Restoring a backup undoes edits, not the mark. On a computer that never saved ed
 
 ## Game versions
 
-**Latest is public Mirklurk 1.0.1.5**, Steam build 26967583, announced on 27 November 2026 at 08:15:26 UTC. It follows 1.0.1.0 (build
-26946940), announced on 26 November 2026 at 11:50:32 UTC. That follows public 1.0.0.0 (build 26915460), announced as **Patch 1.0 - Leaving
-Early Access!** on 25 November 2026 at 08:02:15 UTC. That announcement names 1.0; its installed build and save writer name 1.0.0.0. There is
-no active Beta channel.
+**Latest is public Mirklurk 1.0.1.8**, Steam build 27081425, announced on 2 December 2026 at 08:07:33 UTC. It follows 1.0.1.5 (build
+26967583), announced on 27 November 2026 at 08:15:26 UTC, and 1.0.1.0 (build 26946940), announced on 26 November 2026 at 11:50:32 UTC. That
+follows public 1.0.0.0 (build 26915460), announced as **Patch 1.0 - Leaving Early Access!** on 25 November 2026 at 08:02:15 UTC. That
+announcement names 1.0; its installed build and save writer name 1.0.0.0. There is no active Beta channel.
 
 The previous public release was Mirklurk 0.9.6.5 (Steam build 26778843), named in the patch announcement of 19 November 2026 UTC. The
 cumulative comparison against 0.9.5.6 adds three defined items, two creatures, changed Geomancer stats and latent spider-cave content;
@@ -622,10 +622,10 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
 (`CHANNELS`), and **Beta** while Steam has an opt-in beta: when a version is released, pointing Latest at it is the one line to change.
 
 - **Which rules apply.** A save names the version that wrote it (`VERSION` in `Player.save`, from `save_player`). MirkMap uses the newest
-  rules it has that are no newer than that, so a later build gets 1.0.1.5's and an older one 0.8.1.5's; a save that names no version gets
+  rules it has that are no newer than that, so a later build gets 1.0.1.8's and an older one 0.8.1.5's; a save that names no version gets
   Latest's. For an older save whose version's rules differ from Latest's, a version switch, beside Realistic and in the save editor under
   the character's name, offers the save's own version and **Latest**: pick Latest to see the world as it will be once the current game loads
-  and saves it. A 1.0.1.5 save or one that names no version shows no switch; 1.0.1.0 and earlier saves retain their own rules and offer
+  and saves it. A 1.0.1.8 save or one that names no version shows no switch; 1.0.1.5 and earlier saves retain their own rules and offer
   **Latest**. Older 0.9.5.x saves get a switch, although those older versions still share their own modeled rules. The pick lasts for that
   character while the page is open, through live reloads; another character follows its own save, and picking the save's own version follows
   the save again.
@@ -872,6 +872,26 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
   changing imagery, attribution or the selected two-segment spider marker. `save_player` changes VERSION to 1.0.1.5 with no grid/field
   migration. The accepted post-publication wiki refresh adds Version 1.0.1.5 to the bundled catalog and re-verifies links and image metadata
   on 29 November 2026; all pictures, attribution and game rules remain unchanged.
+- **What 1.0.1.8 changes.** MirkMap recognizes the new save version and the Flint Axe (297): a 1×3, 35-durability one-handed weapon. The
+  editor offers it only under 1.0.1.8 rules, including sideways pickup where needed; chopping uses its 2.2 tool bonus (`databank_Alarm_1`,
+  `scr_items`, `UI_Draw_64`). The game crafts it personally from 2 Twine, 1 Branch (Willow) and 1 Flint (Large), with base cost 8 AP and no
+  learning gate. Its effective normalized weight is 0.43, not raw databank weight 1; damage class is Force, attack AP 6, aggregate damage
+  1–3 and base price 0.4 silver. MirkMap does not simulate crafting, damage or carry weight. Serpent Fang's base price falls from 20 to 12.5
+  silver (1 gold, 2 silver, 50 copper), but it is not stocked in the trader panel, so that panel's prices are unchanged. No general
+  item-price surface is added. The remaining changes are outside modeled behavior: empty Hidden Hollows can return 4 Twine, 10 Twig
+  (Willow), not Grass, and 2 Branch (Willow); temporary harvest loot no longer supplies nearby crafting requirements; container/reference
+  cleanup, stale fire menus, torch particles, tool/Codex scrolling and load camera synchronization are fixed. The game recalculates bag
+  contents by item anchor, retaining Clay's Magus Hood's exception. MirkMap already clears serialized item copies by origin and leaves
+  weight rebuilding to the game; it adds no deconstruction or ingredient-consumption simulator. Raft travel becomes 1.4 AP cardinal/2.0
+  diagonal, sand penalty 6→2 and hourly rain-to-cloud transition changes from `max(.01,.25*(1+rainBalance))` to
+  `max(.02,.275*(1+rainBalance))`; MirkMap neither estimates travel AP nor forecasts random weather. Simple Shelters can upgrade weak tree
+  shade; saved terrain remains authoritative. The post-Scaal change rejects team-5 candidates unconditionally at main-quest stage ≥29 only
+  in eligible `manager_area_Alarm_4` ambient evaluations, not all enemies everywhere; initial generation, saved inhabitants and 1.0.1.5's
+  separate spider-cave revisit rules stay intact. Toadkin Shaman's existing random treasure is dropped separately from corpse meat; mode 5
+  cannot roll the 1×3 axe. There are no other old item, nature or being stat changes. English item names are regenerated; Spanish/grammar
+  and Deconstruct-label changes add no localization controls. Map environment art, the 404 accepted PNGs, attribution, shield gates and
+  selected spider geometry are unchanged. New item art and wiki links await accepted wiki publication. `save_player` writes VERSION 1.0.1.8
+  with unchanged grid/field schema; synthetic export/edit/undo tests are not a claimed real 1.0.1.8 gameplay fixture.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
@@ -880,8 +900,8 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
 
 ## How the guesses work
 
-All rules below were read from the decompiled game (UndertaleModCli, public 1.0.1.5 compared against 1.0.1.0, then 1.0.0.0, which was
-compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons against 0.9.5.6's, 0.9.5.5's, 0.9.5.3's, 0.9.5.0's, 0.9.2.0's,
+All rules below were read from the decompiled game (UndertaleModCli, public 1.0.1.8 compared against 1.0.1.5, then 1.0.1.0 and 1.0.0.0,
+which was compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons against 0.9.5.6's, 0.9.5.5's, 0.9.5.3's, 0.9.5.0's, 0.9.2.0's,
 0.9.1.2's, 0.9.1.0's, 0.9.0.2's, 0.9.0.1's, 0.9.0.0's, 0.8.9.9's and 0.8.1.5's); the entry names are given so they can be re-checked after
 an update. Where 0.8.1.5's differ, [Game versions](#game-versions) says how.
 
@@ -929,7 +949,7 @@ is the root part. The harvest menu (`gml_Object_UI_Draw_64`) shows freshness `ro
 `24 × size ÷ (round(max(0.1, 1 − life) × 10) × 0.5)` AP, so a dead trunk costs a tenth of a living one. Trunks are then multiplied by
 `1.33 + size` (Elderwort uses `8 × size` for its stem and `4 × size` for branches instead). The cost is capped at 32, multiplied by 1.2 for
 Cypress and 2 for Trollgnarl, divided by the tool's `chopMod` (`gml_Object_databank_Alarm_1`; e.g. Iron Hand Axe 3, Steel Felling Axe 4.2,
-0.9.1.0's Flint Dagger 1.2, bare hands 1), and rounded to 0.2 AP (at least 0.2). A felled trunk drops
+0.9.1.0's Flint Dagger 1.2, 1.0.1.8's Flint Axe 2.2, bare hands 1), and rounded to 0.2 AP (at least 0.2). A felled trunk drops
 `ceil(size × trunk sprite height ÷ 16) + 1` logs, or branches when its size is under 0.2 (`gml_Object_obj_tree_Step_0`). The wood is wet by
 `life − 0.5`, so dead wood is dry.
 
