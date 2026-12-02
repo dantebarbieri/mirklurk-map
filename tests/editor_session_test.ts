@@ -173,7 +173,7 @@ async function fixture(root: string, version = "0.8.1.5") {
 
 const mtime = async (path: string) => (await Deno.stat(path)).mtime!.getTime();
 
-for (const version of ["1.0.0.0", "1.0.1.0", "1.0.1.5"] as const) {
+for (const version of ["1.0.0.0", "1.0.1.0", "1.0.1.5", "1.0.1.8"] as const) {
   Deno.test(`editor session: synthetic ${version} save exports and undoes byte-exact, preserving version and unknown fields`, async () => {
     const root = await Deno.makeTempDir({ prefix: "mirklurk-release-" });
     try {
@@ -223,6 +223,11 @@ Deno.test("editor session: saving and downloading refuse what the version in use
     await assertRejects(() => s.download(check("0.9.6.5")), /lacks Sturdy Shortbow/);
     await s.download(check("0.9.9.7"));
     await s.download(check("1.0.0.0"));
+    await s.undo(0);
+    await s.apply(player, give(297, 1));
+    assertEquals(s.changes.length, 1, "the axe fits before testing compatibility");
+    await assertRejects(() => s.download(check("1.0.1.5")), /lacks Flint Axe/);
+    await s.download(check("1.0.1.8"));
     await s.undo(0);
     // Beta picked on this 0.8.1.5 save: a Magus' Shard, two Bat Hides and a Mirkfang Matriarch; then the switch goes back to Latest.
     await s.apply(player, give(262, 1));
@@ -1008,7 +1013,7 @@ Deno.test("editor session: old and latest builds preserve saved Rift pits, fort 
     return bytes;
   };
   const at = 80 * 160 + 80;
-  for (const version of ["0.9.5.3", "0.9.5.5", "0.9.5.6", "0.9.6.5", "1.0.1.0", "1.0.1.5"] as const) {
+  for (const version of ["0.9.5.3", "0.9.5.5", "0.9.5.6", "0.9.6.5", "1.0.1.0", "1.0.1.5", "1.0.1.8"] as const) {
     const saved: [string, Uint8Array][] = [
       ["[ 0,0 ]/Containers.save", encoder.encode("[]")],
       ["[ 0,0 ]/NatureData.tmap", tilemap([[at, 1]])],

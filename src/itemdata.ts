@@ -307,4 +307,5 @@ export const ITEMS: Record<number, ItemData> = {
   294: { w: 2, h: 3, stack: 1, type: 9, durability: 80, waterproof: 0.8 },
   295: { w: 2, h: 2, stack: 1, type: 16, durability: 90 },
   296: { w: 2, h: 3, stack: 1, type: 17, durability: 90 },
+  297: { w: 1, h: 3, stack: 1, type: 16, durability: 35 },
 };

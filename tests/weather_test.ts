@@ -136,13 +136,37 @@ Deno.test("weather: next hour's odds use the balance as it will be at that turn"
   assert(weatherOutlook(sky({ weather: Weather.Cloudy, cloud: 1 }), 2, 2).rain > 0);
 
   // A long wet spell: rain ends quickly, the balance is pinned at 1.
-  const wet = weatherOutlook(sky({ weather: Weather.Rain, cloud: 1, rain: 0.9, rainBalance: 1 }), 30);
+  const wet = weatherOutlook(sky({ weather: Weather.Rain, cloud: 1, rain: 0.9, rainBalance: 1 }), 30, 2, "1.0.1.5");
   assertAlmost(wet.balance, 1);
   assertAlmost(wet.cloudy, 0.5);
   assertAlmost(wet.clear, 0.5 * 0.1);
   // The floors: after a long wet spell clouds still gather 2% of hours.
   assertAlmost(weatherOutlook(sky({ rainBalance: 1 }), 30).cloudy, 0.02);
   assertAlmost(balanceAfter(-1, 0, 10), -1);
+});
+
+Deno.test("weather: 1.0.1.8 changes rain-to-cloud odds and floor, not the conditional clearing roll or saved sky", () => {
+  for (const balance of [-1, 0, 1]) {
+    const saved = sky({ minute: 416, weather: Weather.Rain, cloud: 1, rain: 0.9, rainBalance: balance });
+    const before = structuredClone(saved);
+    for (const [rules, floor, coefficient] of [["1.0.1.5", 0.01, 0.25], ["1.0.1.8", 0.02, 0.275]] as const) {
+      const result = weatherOutlook(saved, 30, 2, rules);
+      const projected = Math.min(1, balance + 1 / 180);
+      const cloudy = Math.max(floor, coefficient * (1 + projected));
+      assertAlmost(result.cloudy, cloudy);
+      assertAlmost(result.clear, (1 - cloudy) * Math.max(0.01, 0.05 * (1 + projected)));
+      assertAlmost(result.clear + result.cloudy + result.rain, 1);
+      if (balance === -1) assertAlmost(result.cloudy, floor);
+      if (balance === 1) {
+        assertAlmost(result.cloudy, rules === "1.0.1.8" ? 0.55 : 0.5);
+        assertAlmost(result.clear, rules === "1.0.1.8" ? 0.045 : 0.05);
+      }
+    }
+    assertEquals(saved, before);
+  }
+  for (const weather of [Weather.Clear, Weather.Cloudy]) {
+    assertEquals(weatherOutlook(sky({ weather }), 5, 2, "1.0.1.8"), weatherOutlook(sky({ weather }), 5, 2, "1.0.1.5"));
+  }
 });
 
 Deno.test("weather: the rain balance's tilt and its way back to even", () => {

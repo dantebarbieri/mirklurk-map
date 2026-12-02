@@ -21,6 +21,13 @@ import type { Inventory } from "../src/inventory.ts";
 
 const IRON_HAND_AXE = 27, STEEL_FELLING_AXE = 30;
 
+Deno.test("chop: Flint Axe is available only since 1.0.1.8 and applies its 2.2 bonus", () => {
+  assert(!toolsIn("1.0.1.5").includes(297));
+  assert(toolsIn("1.0.1.8").includes(297));
+  assertEquals(CHOP_TOOLS[297], 2.2);
+  assertEquals(harvestCost(Nature.Willow, part(0.3, 0.5, 2), CHOP_TOOLS[297]), 1.4);
+});
+
 function part(size: number, life: number, depth = 0, parent = depth ? 0 : -1): number[] {
   const b = new Array(26).fill(0);
   b[Part.size] = size;
@@ -124,7 +131,7 @@ Deno.test("chop: 0.9.1.0's Flint Dagger chops with ×1.2, a tool only its rules 
   assertEquals(latest, toolsIn("0.9.6.5"));
   assertEquals(latest.filter((t) => !before.includes(t)), [FLINT_DAGGER]);
   assertEquals(latest.slice(-4), [SHODDY_DAGGER, FLINT_DAGGER, UNARMED, SERPENT_FANG], "between the Shoddy Dagger and bare hands");
-  assertEquals(before.length, Object.keys(CHOP_TOOLS).length - 4);
+  assertEquals(before.length, Object.keys(CHOP_TOOLS).length - 5);
   const item = (index: number) => ({ index, amount: 1, contents: [] });
   const inv: Inventory = { state: "saved", items: [item(FLINT_DAGGER), item(SERPENT_FANG)] };
   assertEquals(ownedTools(inv), [FLINT_DAGGER, UNARMED, SERPENT_FANG]);
