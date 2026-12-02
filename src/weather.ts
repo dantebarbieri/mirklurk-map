@@ -1,4 +1,4 @@
-// Time of day and weather as the game keeps them (Mirklurk 1.0.1.8, with historical exposure rules): one `manager_day` for the whole world, saved once per
+// Time of day and weather as the game keeps them (Mirklurk 1.0.1.8, with historical rules): one `manager_day` for the whole world, saved once per
 // character in Player.save (gml_GlobalScript_scr_saveload). Pure functions, shared with anything that reads or writes those keys.
 //
 // Every turn (`player_endturn` in gml_GlobalScript_scr_basic_useful) adds 8 minutes and moves the rain balance; when the hour
@@ -194,11 +194,12 @@ export interface Outlook {
  *  - Clear turns Cloudy with max(2%, 12% × (1 − balance)).
  *  - Cloudy clears with max(2%, 10% × (1 + balance)); otherwise rain starts with max(2%, 30% × (1 − balance)) — never while
  *    daysAlive < 2 on Easy or Medium (GAMEDIFF ≤ 2).
- *  - Rain eases back to Cloudy with max(1%, 25% × (1 + balance)); otherwise it clears at once with max(1%, 5% × (1 + balance)),
+ *  - Rain eases back to Cloudy with max(2%, 27.5% × (1 + balance)) since 1.0.1.8, formerly max(1%, 25% × (1 + balance));
+ *    otherwise it clears at once with max(1%, 5% × (1 + balance)),
  *    or keeps raining a little stronger or weaker (±0.1).
  * `difficulty` is `myDiff` (1 Easy, 2 Medium, 3 Hard); new games default to Medium.
  */
-export function weatherOutlook(sky: Sky, daysAlive: number, difficulty = 2): Outlook {
+export function weatherOutlook(sky: Sky, daysAlive: number, difficulty = 2, rules: GameVersion = NEWEST): Outlook {
   const { minute } = clock(sky);
   const turns = turnsToNextHour(minute);
   const b = balanceAfter(sky.rainBalance, sky.rain, turns);
@@ -209,7 +210,7 @@ export function weatherOutlook(sky: Sky, daysAlive: number, difficulty = 2): Out
     rain = rainBlocked ? 0 : (1 - clear) * Math.max(0.02, 0.3 * (1 - b));
     cloudy = 1 - clear - rain;
   } else if (sky.weather === Weather.Rain) {
-    cloudy = Math.max(0.01, 0.25 * (1 + b));
+    cloudy = atLeast(rules, "1.0.1.8") ? Math.max(0.02, 0.275 * (1 + b)) : Math.max(0.01, 0.25 * (1 + b));
     clear = (1 - cloudy) * Math.max(0.01, 0.05 * (1 + b));
     rain = 1 - cloudy - clear;
   } else {

@@ -90,6 +90,38 @@ Deno.test("Vile Bulb inspection: only latest spider caves omit revisit replenish
   }
 });
 
+Deno.test("sky panel: rain forecast follows saved or selected rules without changing saved weather", () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, "document");
+  Object.defineProperty(globalThis, "document", {
+    configurable: true,
+    value: {
+      createElement: (tag: string) => new ElementStub(tag),
+      createElementNS: (_ns: string, tag: string) => new ElementStub(tag),
+    },
+  });
+  try {
+    const p = parsePlayer([{
+      VERSION: "1.0.1.5",
+      worldGrid: Array.from({ length: 5 }, () => Array(5).fill(1)),
+      MDminute: 416,
+      MDday: 30,
+      MDweather: 2,
+      MDcloud: 1,
+      MDrain: 0.9,
+      MDrainBalance: 1,
+    }]);
+    const before = structuredClone(p);
+    const text = (rules?: GameVersion) => (skyPanel(p, rules) as unknown as ElementStub).text();
+    assert(text().includes("50% eases to cloud"), "the default follows the saved version");
+    assert(text("1.0.1.8").includes("55% eases to cloud"), "the selected rules reach the forecast");
+    assert(text("1.0.1.5").includes("50% eases to cloud"));
+    assertEquals(p, before);
+  } finally {
+    if (original) Object.defineProperty(globalThis, "document", original);
+    else Reflect.deleteProperty(globalThis, "document");
+  }
+});
+
 Deno.test("sky panel: release cave exposure follows selected rules without changing saved time or temperature", () => {
   const original = Object.getOwnPropertyDescriptor(globalThis, "document");
   Object.defineProperty(globalThis, "document", {

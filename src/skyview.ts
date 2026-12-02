@@ -38,8 +38,8 @@ function weatherIcon(sky: Sky): SkyIconName {
 }
 
 /** The chance of each change at the next hourly check, worded for the current state. */
-function oddsText(sky: Sky, p: PlayerSave): string {
-  const o = weatherOutlook(sky, p.daysAlive, p.difficulty);
+function oddsText(sky: Sky, p: PlayerSave, rules: GameVersion): string {
+  const o = weatherOutlook(sky, p.daysAlive, p.difficulty, rules);
   const when = `Next hour, in ${plural(o.turns, "turn")}`;
   if (sky.weather === Weather.Rain) return `${when}: ${pct(o.cloudy)} eases to cloud, ${pct(o.clear)} clears`;
   if (sky.weather === Weather.Cloudy) {
@@ -116,7 +116,7 @@ export function skyPanel(p: PlayerSave, rules: GameVersion = detectVersion(p.ver
         h("b", {}, WEATHER_LABELS[weatherKind(sky)]),
         " · ",
         thermometer(sky),
-        h("span", { class: "muted" }, ` · ${oddsText(sky, p)}`),
+        h("span", { class: "muted" }, ` · ${oddsText(sky, p, rules)}`),
       ),
     ),
     h(

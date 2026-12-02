@@ -883,15 +883,17 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
   cleanup, stale fire menus, torch particles, tool/Codex scrolling and load camera synchronization are fixed. The game recalculates bag
   contents by item anchor, retaining Clay's Magus Hood's exception. MirkMap already clears serialized item copies by origin and leaves
   weight rebuilding to the game; it adds no deconstruction or ingredient-consumption simulator. Raft travel becomes 1.4 AP cardinal/2.0
-  diagonal, sand penalty 6→2 and hourly rain-to-cloud transition changes from `max(.01,.25*(1+rainBalance))` to
-  `max(.02,.275*(1+rainBalance))`; MirkMap neither estimates travel AP nor forecasts random weather. Simple Shelters can upgrade weak tree
-  shade; saved terrain remains authoritative. The post-Scaal change rejects team-5 candidates unconditionally at main-quest stage ≥29 only
-  in eligible `manager_area_Alarm_4` ambient evaluations, not all enemies everywhere; initial generation, saved inhabitants and 1.0.1.5's
-  separate spider-cave revisit rules stay intact. Toadkin Shaman's existing random treasure is dropped separately from corpse meat; mode 5
-  cannot roll the 1×3 axe. There are no other old item, nature or being stat changes. English item names are regenerated; Spanish/grammar
-  and Deconstruct-label changes add no localization controls. Map environment art, the 404 accepted PNGs, attribution, shield gates and
-  selected spider geometry are unchanged. New item art and wiki links await accepted wiki publication. `save_player` writes VERSION 1.0.1.8
-  with unchanged grid/field schema; synthetic export/edit/undo tests are not a claimed real 1.0.1.8 gameplay fixture.
+  diagonal and sand penalty 6→2; MirkMap does not estimate travel AP. Its existing hourly weather outlook now follows the selected rules:
+  the rain-to-cloud transition changes from `max(.01,.25*(1+rainBalance))` to `max(.02,.275*(1+rainBalance))` in 1.0.1.8, with the unchanged
+  clear roll applied only if that transition fails. Historical forecasts keep the old formula; saved weather is untouched. Simple Shelters
+  can upgrade weak tree shade; saved terrain remains authoritative. The post-Scaal change rejects team-5 candidates unconditionally at
+  main-quest stage ≥29 only in eligible `manager_area_Alarm_4` ambient evaluations, not all enemies everywhere; initial generation, saved
+  inhabitants and 1.0.1.5's separate spider-cave revisit rules stay intact. Toadkin Shaman's existing random treasure is dropped separately
+  from corpse meat; mode 5 cannot roll the 1×3 axe. There are no other old item, nature or being stat changes. English item names are
+  regenerated; Spanish/grammar and Deconstruct-label changes add no localization controls. Map environment art, the 404 accepted PNGs,
+  attribution, shield gates and selected spider geometry are unchanged. New item art and wiki links await accepted wiki publication.
+  `save_player` writes VERSION 1.0.1.8 with unchanged grid/field schema; synthetic export/edit/undo tests are not a claimed real 1.0.1.8
+  gameplay fixture.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
@@ -1038,15 +1040,16 @@ from 20:00 to 06:00 (`gml_GlobalScript_scr_menu_related`). `localWeather` is 0 c
 or raining. Each turn the rain balance rises by 1/180 while `rainPower > 0` and falls by 1/360 otherwise, within −1…1, so it settles where
 about a third of turns are rainy. Only when the hour ticks over may the weather change, with `b` that balance: Clear turns Cloudy with
 max(2%, 12% × (1 − b)); Cloudy clears with max(2%, 10% × (1 + b)), else rain starts with max(2%, 30% × (1 − b)) at a strength of 0.08–1
-(never while `daysAlive` is under 2 on Easy or Medium); Rain eases back to Cloudy with max(1%, 25% × (1 + b)), else clears at once with
-max(1%, 5% × (1 + b)), else its strength drifts by up to ±0.1. Leaving Rain fades the rain out over a few turns (`rainFadePower`, which is
-not saved: a save made mid-fade keeps that drizzle until the weather next changes). The odds shown use the balance as it will be at that
-hour's turn. Rain is called light up to 0.2 (the soft rain sound) and heavy from 0.725 (the largest splashes,
-`gml_Object_manager_day_Step_0`). Rain only wets you, and your containers' contents, in `area_is_outside` areas (`player_rained_upon`,
-`gml_Object_obj_container_Alarm_1`; `gml_GlobalScript_scr_map_and_weather`); the temperature word is `temperature_get_label` on
-`MDtemperature`, and the thermometer's colour is the game's frame `floor(6.99 × temperature)`; underground the air is always 0.35, Cold
-(`player_gets_all_wet`). Spider cave area 13 joins `area_is_dungeonlike` only in public 1.0; 0.9.6.5 and 0.9.9.7 rules retain sheltered
-exposure. The viewer's explanatory note follows the selected rules without replacing saved time, weather, warmth or wetness.
+(never while `daysAlive` is under 2 on Easy or Medium); Rain eases back to Cloudy with max(2%, 27.5% × (1 + b)) under 1.0.1.8 rules, or
+max(1%, 25% × (1 + b)) under earlier rules, else clears at once with max(1%, 5% × (1 + b)), else its strength drifts by up to ±0.1. Leaving
+Rain fades the rain out over a few turns (`rainFadePower`, which is not saved: a save made mid-fade keeps that drizzle until the weather
+next changes). The odds shown use the balance as it will be at that hour's turn. Rain is called light up to 0.2 (the soft rain sound) and
+heavy from 0.725 (the largest splashes, `gml_Object_manager_day_Step_0`). Rain only wets you, and your containers' contents, in
+`area_is_outside` areas (`player_rained_upon`, `gml_Object_obj_container_Alarm_1`; `gml_GlobalScript_scr_map_and_weather`); the temperature
+word is `temperature_get_label` on `MDtemperature`, and the thermometer's colour is the game's frame `floor(6.99 × temperature)`;
+underground the air is always 0.35, Cold (`player_gets_all_wet`). Spider cave area 13 joins `area_is_dungeonlike` only in public 1.0;
+0.9.6.5 and 0.9.9.7 rules retain sheltered exposure. The viewer's explanatory note follows the selected rules without replacing saved time,
+weather, warmth or wetness.
 
 **Armor and equipment** (`src/armor.ts`). `Player.save` lists the 16 equipment slots of `myEquips` in order (two weapon sets of main and off
 hand, then helmet, hood, shirt, vest, backpack, belt, pants, leg armor, gloves, cloak, socks and footwear;
