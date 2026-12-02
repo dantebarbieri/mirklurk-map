@@ -1,5 +1,5 @@
 {
-  "verified": "2026-11-29",
+  "verified": "2026-12-02",
   "beings": {
     "0": {
       "file": "assets/wiki/being_0.17df91722d.png",
@@ -1964,6 +1964,12 @@
       "w": 135,
       "h": 225,
       "source": "Sturdy_Shortbow_icon_(cropped).png"
+    },
+    "297": {
+      "file": "assets/wiki/item_297.46d9a39e08.png",
+      "w": 75,
+      "h": 220,
+      "source": "Flint_Axe_icon_(cropped).png"
     }
   },
   "places": {
