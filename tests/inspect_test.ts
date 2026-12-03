@@ -116,6 +116,22 @@ Deno.test("sky panel: rain forecast follows saved or selected rules without chan
     assert(text("1.0.1.8").includes("55% eases to cloud"), "the selected rules reach the forecast");
     assert(text("1.0.1.5").includes("50% eases to cloud"));
     assertEquals(p, before);
+    const cloudy = parsePlayer([{
+      VERSION: "1.0.2.0",
+      worldGrid: Array.from({ length: 5 }, () => Array(5).fill(1)),
+      MDminute: 416,
+      MDday: 30,
+      daysAlive: 30,
+      MDweather: 1,
+      MDcloud: 1,
+      MDrainCooldown: 2,
+    }]);
+    const cloudyBefore = structuredClone(cloudy);
+    const forecast = (rules?: GameVersion) => (skyPanel(cloudy, rules) as unknown as ElementStub).text();
+    assert(forecast().includes("no rain (saved rain cooldown)"));
+    assert(!forecast("1.0.1.8").includes("saved rain cooldown"));
+    assert(!forecast().includes("first two days"), "cooldown has a distinct explanation");
+    assertEquals(cloudy, cloudyBefore);
   } finally {
     if (original) Object.defineProperty(globalThis, "document", original);
     else Reflect.deleteProperty(globalThis, "document");

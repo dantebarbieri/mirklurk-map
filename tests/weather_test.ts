@@ -185,6 +185,35 @@ Deno.test("weather: the rain balance's tilt and its way back to even", () => {
   assertAlmost(balanceAfter(1, 0, 360), 0, 1e-9);
 });
 
+Deno.test("weather: saved 1.0.2.0 cooldown blocks only rain starting while positive at the hourly check", () => {
+  const saved = sky({ minute: 416, weather: Weather.Cloudy, cloud: 1, rainCooldown: 2 });
+  const before = structuredClone(saved);
+  const blocked = weatherOutlook(saved, 30, 3, "1.0.2.0");
+  assertEquals([blocked.turns, blocked.rainCooldown, blocked.rainBlocked, blocked.rain], [1, 1, true, 0]);
+  const historical = weatherOutlook(saved, 30, 3, "1.0.1.8");
+  assert(historical.rain > 0 && !historical.rainBlocked && historical.rainCooldown === 0);
+  assertAlmost(blocked.clear, historical.clear);
+  assertAlmost(blocked.clear + blocked.cloudy + blocked.rain, 1);
+  for (const [minute, cooldown, remains] of [[416, 1, false], [420, 8, false], [420, 9, true], [420, 220, true]] as const) {
+    const result = weatherOutlook({ ...saved, minute, rainCooldown: cooldown }, 30, 3, "1.0.2.0");
+    assertEquals(result.rainBlocked, remains, "decrement precedes the hourly roll");
+    assertEquals(result.rain === 0, remains);
+  }
+  for (const cooldown of [undefined, 0, -1]) {
+    assert(weatherOutlook({ ...saved, rainCooldown: cooldown }, 30, 3, "1.0.2.0").rain > 0);
+  }
+  assert(weatherOutlook({ ...saved, rainCooldown: 0 }, 1, 2, "1.0.2.0").rainBlocked, "early-game guard remains");
+  for (const weather of [Weather.Clear, Weather.Rain]) {
+    const active = weatherOutlook({ ...saved, weather }, 30, 3, "1.0.2.0");
+    const expired = weatherOutlook({ ...saved, weather, rainCooldown: 0 }, 30, 3, "1.0.2.0");
+    assertEquals([active.clear, active.cloudy, active.rain], [expired.clear, expired.cloudy, expired.rain]);
+  }
+  const parsed = parseSky({ MDminute: 416, MDday: 30, MDrainCooldown: 70 });
+  assertEquals(parsed?.rainCooldown, 70);
+  assertEquals(parseSky({ MDminute: 416, MDday: 30 })?.rainCooldown, undefined);
+  assertEquals(saved, before);
+});
+
 Deno.test("weather: who feels it — outdoors, sheltered in buildings, underground", () => {
   assertEquals([0, 1, 5, 22, 23, 100].map((a) => exposure(a)), Array(6).fill("outdoors"));
   assertEquals([10, 11, 12, 20, 21, 24, 25, 26, 30, 33].map((a) => exposure(a)), Array(10).fill("underground"));

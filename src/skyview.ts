@@ -43,7 +43,11 @@ function oddsText(sky: Sky, p: PlayerSave, rules: GameVersion): string {
   const when = `Next hour, in ${plural(o.turns, "turn")}`;
   if (sky.weather === Weather.Rain) return `${when}: ${pct(o.cloudy)} eases to cloud, ${pct(o.clear)} clears`;
   if (sky.weather === Weather.Cloudy) {
-    const rain = o.rainBlocked ? "no rain yet (first two days, Easy or Medium)" : `${pct(o.rain)} rain`;
+    const rain = o.rainCooldown > 0
+      ? "no rain (saved rain cooldown)"
+      : o.rainBlocked
+      ? "no rain yet (first two days, Easy or Medium)"
+      : `${pct(o.rain)} rain`;
     return `${when}: ${pct(o.clear)} clears, ${rain}`;
   }
   return `${when}: ${pct(o.cloudy)} clouds over`;
