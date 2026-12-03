@@ -891,7 +891,8 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
   inhabitants and 1.0.1.5's separate spider-cave revisit rules stay intact. Toadkin Shaman's existing random treasure is dropped separately
   from corpse meat; mode 5 cannot roll the 1×3 axe. There are no other old item, nature or being stat changes. English item names are
   regenerated; Spanish/grammar and Deconstruct-label changes add no localization controls. Map environment art, the 404 accepted PNGs,
-  attribution, shield gates and selected spider geometry are unchanged. New item art and wiki links await accepted wiki publication.
+  attribution, shield gates and selected spider geometry are unchanged. The post-publication wiki refresh adds verified Flint Axe and
+  Version 1.0.1.8 links and the axe's cropped inventory picture on 2 December 2026; all 404 earlier bundled PNGs remain unchanged.
   `save_player` writes VERSION 1.0.1.8 with unchanged grid/field schema; synthetic export/edit/undo tests are not a claimed real 1.0.1.8
   gameplay fixture.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
