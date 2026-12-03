@@ -19,7 +19,7 @@ import {
   type PendingCheck,
   StaleError,
 } from "../src/editor/session.ts";
-import { addItems } from "../src/editor/items.ts";
+import { addItems, carriedBags } from "../src/editor/items.ts";
 import {
   healPlayer,
   type HitPointStatus,
@@ -27,6 +27,7 @@ import {
   movePlayer,
   setHitPointStatus,
   setSkillPoints,
+  setSky,
   setVitals,
 } from "../src/editor/edits.ts";
 import { addRaft, moveWithRaft } from "../src/editor/raft.ts";
@@ -141,10 +142,29 @@ async function fixture(root: string, version = "0.8.1.5") {
     rotation: 0,
     sideflipped: false,
     neww: false,
-    subParts: [{ type: 0, parentIndex: 13, X: 33, Y: 900, gridSave: [[E, E, E, E], [E, E, E, E]] }],
+    subParts: [{
+      type: 0,
+      parentIndex: 13,
+      X: 33,
+      Y: 900,
+      ...(version === "1.0.2.0" ? { locked: true } : {}),
+      gridSave: [[E, E, E, E], [E, E, E, E]],
+    }],
   };
   const player = [{
     VERSION: version,
+    ...(version === "1.0.2.0"
+      ? {
+        MDrainCooldown: 117,
+        equipSETS: [10, 20, true],
+        statSETS: [30, 40, false],
+        craftingSETS: [50, 60, false],
+        fireSETS: [70, 80, false],
+        campfireSETS: [90, 100, false],
+        journalSETS: [110, 120, false],
+        largeTTSETS: [130, 140, false],
+      }
+      : {}),
     ...(version.startsWith("1.0.") ? { unknownReleaseField: { keep: ["unchanged", 7] } } : {}),
     worldGrid: grid(1),
     worldGridMem: grid(0),
@@ -173,7 +193,7 @@ async function fixture(root: string, version = "0.8.1.5") {
 
 const mtime = async (path: string) => (await Deno.stat(path)).mtime!.getTime();
 
-for (const version of ["1.0.0.0", "1.0.1.0", "1.0.1.5", "1.0.1.8"] as const) {
+for (const version of ["1.0.0.0", "1.0.1.0", "1.0.1.5", "1.0.1.8", "1.0.2.0"] as const) {
   Deno.test(`editor session: synthetic ${version} save exports and undoes byte-exact, preserving version and unknown fields`, async () => {
     const root = await Deno.makeTempDir({ prefix: "mirklurk-release-" });
     try {
@@ -195,6 +215,25 @@ for (const version of ["1.0.0.0", "1.0.1.0", "1.0.1.5", "1.0.1.8"] as const) {
       assertEquals(parsePlayer(edited).version, version);
       await s.undo(0);
       assertEquals(await exportedPlayer(), original);
+      if (version === "1.0.2.0") {
+        await s.apply(player, (draft) => {
+          const record = playerRecord(draft);
+          assertEquals(addItems(record, 3, 1).added, 1);
+          setSky(record, { minute: 600 });
+          return "Add item to locked inventory and edit clock";
+        });
+        const afterItem = playerRecord(decodeJson(await exportedPlayer()));
+        assertEquals(afterItem.MDminute, 600);
+        for (
+          const key of ["MDrainCooldown", "equipSETS", "statSETS", "craftingSETS", "fireSETS", "campfireSETS", "journalSETS", "largeTTSETS"]
+        ) {
+          assertEquals(afterItem[key], playerRecord(raw)[key], key);
+        }
+        assertEquals(carriedBags(afterItem)[0].inventory.locked, true);
+        assertEquals([carriedBags(afterItem)[0].inventory.X, carriedBags(afterItem)[0].inventory.Y], [33, 900]);
+        await s.undo(0);
+        assertEquals(await exportedPlayer(), original);
+      }
       assertEquals(await Deno.readFile(path), original, "source files are never written by download");
     } finally {
       await Deno.remove(root, { recursive: true });

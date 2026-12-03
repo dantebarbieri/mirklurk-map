@@ -33,10 +33,11 @@ const RELEASE: GameVersion = "1.0.0.0";
 const PUBLIC: GameVersion = "1.0.1.0";
 const POLISH: GameVersion = "1.0.1.5";
 const AXE: GameVersion = "1.0.1.8";
+const COOLDOWN: GameVersion = "1.0.2.0";
 /** The branches before 0.9.0.0's release: 0.8.1.5 as Latest and the 0.8.9.9 beta. */
 const BEFORE = { latest: OLD, beta: BETA };
 
-Deno.test("version: public 1.0.1.8 is Latest and keeps earlier item and regrowth rules distinct", () => {
+Deno.test("version: public 1.0.2.0 is Latest and keeps historical rain, item and regrowth rules distinct", () => {
   assertEquals(VERSIONS, [
     "0.8.1.5",
     "0.8.9.9",
@@ -56,8 +57,9 @@ Deno.test("version: public 1.0.1.8 is Latest and keeps earlier item and regrowth
     "1.0.1.0",
     "1.0.1.5",
     "1.0.1.8",
+    "1.0.2.0",
   ]);
-  assertEquals(CHANNELS, { latest: AXE });
+  assertEquals(CHANNELS, { latest: COOLDOWN });
   assertEquals(CHANNEL_LABELS, { latest: "Latest", beta: "Beta" });
   assertEquals([
     channelOf(OLD),
@@ -87,7 +89,7 @@ Deno.test("version: public 1.0.1.8 is Latest and keeps earlier item and regrowth
     "0.9.6.5",
   ]);
   assertEquals(CHANNELS_TOOLTIP.split("\n"), [
-    "Latest: Mirklurk 1.0.1.8, the game's Steam release",
+    "Latest: Mirklurk 1.0.2.0, the game's Steam release",
   ]);
   assertEquals([channelOf(TERRAIN), versionLabel(TERRAIN)], [undefined, "0.9.5.5"]);
   assert(sameRules(TERRAIN, LANGUAGE) && !sameRules(NEW, TERRAIN));
@@ -99,12 +101,16 @@ Deno.test("version: public 1.0.1.8 is Latest and keeps earlier item and regrowth
   assertEquals(channelOf(BLOCK), undefined);
   assert(!sameRules(NEW, BLOCK) && atLeast(NEW, BLOCK));
   // The generated data (items, beings, art) is read from the newest version.
-  assertEquals(NEWEST, AXE);
+  assertEquals(NEWEST, COOLDOWN);
   assertEquals([channelOf(TESTER), versionLabel(TESTER)], [undefined, "0.9.9.7"]);
   assertEquals([channelOf(RELEASE), versionLabel(RELEASE)], [undefined, "1.0.0.0"]);
   assertEquals([channelOf(PUBLIC), versionLabel(PUBLIC)], [undefined, "1.0.1.0"]);
   assertEquals([channelOf(POLISH), versionLabel(POLISH)], [undefined, "1.0.1.5"]);
-  assertEquals([channelOf(AXE), versionLabel(AXE)], ["latest", "Latest (1.0.1.8)"]);
+  assertEquals([channelOf(AXE), versionLabel(AXE)], [undefined, "1.0.1.8"]);
+  assertEquals([channelOf(COOLDOWN), versionLabel(COOLDOWN)], ["latest", "Latest (1.0.2.0)"]);
+  assert(!sameRules(AXE, COOLDOWN), "the saved rain cooldown changes the existing forecast");
+  for (const index of Object.keys(ITEMS).map(Number)) assertEquals(hasItem(COOLDOWN, index), hasItem(AXE, index));
+  for (const index of Object.keys(BEINGS).map(Number)) assertEquals(hasBeing(COOLDOWN, index), hasBeing(AXE, index));
   assert(!sameRules(POLISH, AXE), "Flint Axe is new");
   assert(!hasItem(POLISH, 297) && hasItem(AXE, 297));
   assert(!sameRules(PUBLIC, POLISH) && !sameRules(POLISH, PUBLIC), "area 13 Vile Bulb advice differs");
@@ -151,6 +157,8 @@ Deno.test("version: a save's VERSION picks the newest rules no newer than it", (
     ["1.0.1.5", POLISH],
     ["1.0.1.6", POLISH],
     ["1.0.1.8", AXE],
+    ["1.0.1.9", AXE],
+    ["1.0.2.0", COOLDOWN],
     ["0.8.5", OLD],
     ["0.8.9.8", OLD],
     ["0.8.9.10", BETA],
@@ -169,7 +177,7 @@ Deno.test("version: a save's VERSION picks the newest rules no newer than it", (
     ["0.9.5.7", LANGUAGE],
     ["0.9.6.0", LANGUAGE],
     ["0.9.6.6", NEW],
-    ["9.0.0.0", AXE],
+    ["9.0.0.0", COOLDOWN],
     // Older than any rules MirkMap has: the oldest.
     ["0.7.2.1", OLD],
     ["", undefined],
@@ -273,15 +281,15 @@ Deno.test("version switch: a choice only where the rules differ; notes say wheth
   assertEquals(versionNote({ detected: SHELL, rules: SHELL, saved: "0.9.5.0" }), "from this save (0.9.5.0)");
   assertEquals(versionNote({ detected: OLD, rules: OLD, saved: "0.8.5.0" }), "from this save (0.8.5.0, so 0.8.1.5's rules)");
   assertEquals(versionNote({ detected: OLD, rules: NEW, saved: "0.8.1.5" }), "chosen; this save is 0.8.1.5");
-  assertEquals(versionNote({ rules: AXE }), "this save names no version");
+  assertEquals(versionNote({ rules: COOLDOWN }), "this save names no version");
   assertEquals(versionNote({ rules: OLD }), "chosen; this save names no version");
-  assertEquals(versionNote({ rules: AXE, saved: "beta" }), "this save's version, beta, is unreadable");
+  assertEquals(versionNote({ rules: COOLDOWN, saved: "beta" }), "this save's version, beta, is unreadable");
   // A Player.save without VERSION parses to NO_VERSION, which names none.
   const grid = [0, 1, 2, 3, 4].map(() => [1, 1, 1, 1, 1]);
   const bare = parsePlayer([{ worldGrid: grid }]);
   assertEquals(bare.version, NO_VERSION);
   assertEquals(detectVersion(bare.version), undefined);
-  assertEquals(versionNote({ rules: AXE, saved: bare.version }), "this save names no version");
+  assertEquals(versionNote({ rules: COOLDOWN, saved: bare.version }), "this save names no version");
   assertEquals(versionNote({ rules: OLD, saved: bare.version }), "chosen; this save names no version");
   assertEquals(parsePlayer([{ worldGrid: grid, VERSION: "0.9.6.5" }]).version, NEW);
   assertEquals([ownRules({ rules: OLD }), ownRules({ detected: OLD, rules: NEW })], [CHANNELS.latest, OLD]);
@@ -366,17 +374,17 @@ Deno.test("version switch: the save's version and Latest, the one in use pressed
   }
 });
 
-Deno.test("version switch: 1.0.1.8 hides the switch; earlier releases retain their own rules", () => {
-  for (const detected of [NEW, TESTER, RELEASE, PUBLIC, POLISH, AXE, undefined]) {
-    const rules = detected ?? AXE;
+Deno.test("version switch: 1.0.2.0 hides the switch; earlier releases retain their own rules", () => {
+  for (const detected of [NEW, TESTER, RELEASE, PUBLIC, POLISH, AXE, COOLDOWN, undefined]) {
+    const rules = detected ?? COOLDOWN;
     assertEquals(ownRules({ detected, rules }), rules);
     assertEquals(
       switchOptions({ detected, rules }).map((o) => [o.label, o.version]),
-      detected && !sameRules(detected, AXE) ? [[detected, detected], ["Latest", AXE]] : [["Latest", AXE]],
+      detected && !sameRules(detected, COOLDOWN) ? [[detected, detected], ["Latest", COOLDOWN]] : [["Latest", COOLDOWN]],
     );
   }
-  assertEquals(versionSwitch({ detected: AXE, rules: AXE }, () => {}), null);
-  assertEquals(versionSwitch({ rules: AXE }, () => {}), null);
+  assertEquals(versionSwitch({ detected: COOLDOWN, rules: COOLDOWN }, () => {}), null);
+  assertEquals(versionSwitch({ rules: COOLDOWN }, () => {}), null);
   assertEquals(overrideOf(TESTER, TESTER), undefined);
   assertEquals(overrideOf(NEW, TESTER), NEW);
   assertEquals(versionNote({ detected: TESTER, rules: TESTER, saved: TESTER }), "from this save (0.9.9.7)");
