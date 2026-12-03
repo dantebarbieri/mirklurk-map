@@ -910,7 +910,8 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
   samples, faster cursor reevaluation after menu close and the plant-search interactable guard change no saved terrain, loot, yields or
   generation here. UI lock/tooltip art and removal of `ost_final` add no map/entity artwork, ordinary HUD or ending claim. All 283 item
   definitions, 19 nature records, 46 beings, recipes, merchants and existing entity icons remain 1.0.1.8's. Synthetic new save-field
-  export/edit/undo tests establish preservation, not a real 1.0.2.0 gameplay fixture. New wiki version links await accepted publication.
+  export/edit/undo tests establish preservation, not a real 1.0.2.0 gameplay fixture. The accepted post-publication catalog refresh adds the
+  verified Version 1.0.2.0 link and re-verifies 559 public titles and unchanged image mappings on 3 December 2026.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
