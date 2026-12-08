@@ -69,6 +69,7 @@ Deno.test("wiki links: public release and historical compatibility titles are ve
       "1.0.1.5",
       "1.0.1.8",
       "1.0.2.0",
+      "1.0.2.5",
     ]
   ) {
     assertEquals(wikiUrl(`Version ${version}`), `https://mirklurk.wiki/w/Version_${version}`);

@@ -931,7 +931,8 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
   rules. Help arrays add two entries but retain 35 visible Codex categories; seven UI.ini files each add three keys, without wholesale
   translation replacement. All retained art/audio is unchanged; the sole added, unreferenced `spr_soundtrack` graphic establishes no new
   gameplay UI and is not map art. The audited binary SHA256 is `F8049A73E598EE0EEA3000D0D5858049D07CC48A0904C8C2E451D66100789488`. These are
-  source-confirmed facts, not gameplay reproductions. New wiki version links await accepted publication.
+  source-confirmed facts, not gameplay reproductions. The accepted post-publication catalog refresh adds the verified Version 1.0.2.5 link
+  and re-verifies 560 public titles and unchanged image mappings on 8 December 2026.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
