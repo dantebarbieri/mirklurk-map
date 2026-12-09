@@ -66,6 +66,19 @@ import type { FileMap } from "../src/files.ts";
 import type { Interior } from "../src/world.ts";
 
 const E = -4;
+
+Deno.test("items: Flint Axe has the game's footprint and condition, gated to 1.0.1.8", () => {
+  assertEquals(ITEMS[297], { w: 1, h: 3, stack: 1, type: 16, durability: 35 });
+  const axe = newItem(297, 1, [0, 0], undefined, "1.0.1.8");
+  assertEquals([axe.index, axe.durability, axe.rotation, axe.subParts], [297, 35, 0, []]);
+  assert(addable(297) && fitsSlot(297, 0) && !fitsSlot(297, 1));
+  assertThrows(() => newItem(297, 1, [0, 0], undefined, "1.0.1.5"), /has no Flint Axe/);
+  const p = player(empty(4, 2));
+  assertThrows(() => addItems(p, 297, 1, "1.0.1.5"), /has no Flint Axe/);
+  assertEquals(addItems(p, 297, 1, "1.0.1.8"), { added: 1, left: 0, turned: true });
+  const saved = carriedBags(p)[0].grid[0][0] as Rec;
+  assertEquals([saved.index, saved.durability, saved.sideflipped, saved.rotation], [297, 35, true, 0]);
+});
 const cell = (index: number, amount: number, X: number, Y: number, extra: Rec = {}): Rec => ({
   index,
   amount,
@@ -97,6 +110,26 @@ function player(grid: unknown[][], over: Rec = {}): Rec {
   };
 }
 const empty = (w: number, h: number) => Array.from({ length: h }, () => Array<unknown>(w).fill(E));
+
+Deno.test("items: 1.0.2.6 keeps the hood's magic pocket and leaves weight reconstruction to the loader", () => {
+  for (const rules of ["1.0.2.5", "1.0.2.6"] as const) {
+    const hood = newItem(264, 1, [0, 0], undefined, rules);
+    const p = player(empty(4, 2), { myEquips: [hood, E, E, E], carry: 0.6 });
+    const pocket = carriedBags(p)[0];
+    assertEquals([pocket.owner, pocket.inventory.parentIndex, pocket.grid.length, pocket.grid[0].length], [264, 264, 3, 3]);
+    assertEquals(addItems(p, 72, 3, rules), { added: 3, left: 0 });
+    assertEquals(addItems(p, 72, 2, rules), { added: 2, left: 0 });
+    assertEquals((pocket.grid[0][0] as Rec).amount, 5);
+    removeItem(p, { slot: 0, path: [{ part: 0, x: 0, y: 0 }] }, 72, 2);
+    assertEquals((pocket.grid[0][0] as Rec).amount, 3);
+    assertEquals([pocket.inventory.weight, p.carry], [0, 0.6], "no content weight or zero-base-weight override");
+    const ordinary = player(empty(4, 2), { carry: 7 });
+    const bag = carriedBags(ordinary)[0];
+    bag.inventory.weight = 2;
+    assertEquals(addItems(ordinary, 72, 3, rules), { added: 3, left: 0 });
+    assertEquals([bag.inventory.weight, ordinary.carry], [2, 7], "normal inventory weights are also rebuilt by the game");
+  }
+});
 
 Deno.test("level changes grant or take back skill points, and hit points every third level, and keep XP under the threshold", () => {
   const p = player([[E]], { level: 3, xp: 50, skillPoints: 1, hpAddPoints: 0 });

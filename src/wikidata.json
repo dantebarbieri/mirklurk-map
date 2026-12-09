@@ -1,5 +1,5 @@
 {
-  "verified": "2026-11-29",
+  "verified": "2026-12-08",
   "titles": [
     "Achievements",
     "Action points",
@@ -142,6 +142,7 @@
     "Flax",
     "Flint",
     "Flint (Large)",
+    "Flint Axe",
     "Flint Dagger",
     "Flinthead Arrow",
     "Focus",
@@ -514,6 +515,9 @@
     "Version 1.0.0.0",
     "Version 1.0.1.0",
     "Version 1.0.1.5",
+    "Version 1.0.1.8",
+    "Version 1.0.2.0",
+    "Version 1.0.2.5",
     "Version history",
     "Versions",
     "Vest",

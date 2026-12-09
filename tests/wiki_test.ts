@@ -67,6 +67,9 @@ Deno.test("wiki links: public release and historical compatibility titles are ve
       "1.0.0.0",
       "1.0.1.0",
       "1.0.1.5",
+      "1.0.1.8",
+      "1.0.2.0",
+      "1.0.2.5",
     ]
   ) {
     assertEquals(wikiUrl(`Version ${version}`), `https://mirklurk.wiki/w/Version_${version}`);
@@ -75,7 +78,7 @@ Deno.test("wiki links: public release and historical compatibility titles are ve
     assertEquals(wikiUrl(title), `https://mirklurk.wiki/w/${title}`);
   }
   // The old title remains a valid wiki redirect, not an active MirkMap beta channel.
-  assertEquals(CHANNELS, { latest: "1.0.1.5" });
+  assertEquals(CHANNELS, { latest: "1.0.2.6" });
 });
 
 Deno.test("wiki: 0.9.6.5 entities link to published pages and the four redrawn items use qualified replacements", () => {
@@ -121,6 +124,13 @@ Deno.test("wiki: release items keep canonical pictures and historical save avail
     assert(addable(i) && hasItem("0.9.9.7", i) && hasItem(CHANNELS.latest, i), `tester and release pickers offer ${name}`);
     assert(!hasItem("0.9.6.5", i), `earlier stable picker excludes ${name} despite published art`);
   }
+  assertEquals(itemWiki(ITEM_NAMES[297]), "https://mirklurk.wiki/w/Flint_Axe");
+  assertEquals(
+    [itemImage(297)?.source, itemImage(297)?.w, itemImage(297)?.h],
+    ["Flint_Axe_icon_(cropped).png", 75, 220],
+  );
+  assert(addable(297) && hasItem(CHANNELS.latest, 297), "Latest offers the axe with its published picture");
+  assert(!hasItem("1.0.1.5", 297), "published art does not make the axe available to earlier saves");
 });
 
 Deno.test("wiki links: Magus Clay the NPC and the boss in his realm have separate pages", () => {

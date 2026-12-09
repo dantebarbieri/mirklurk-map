@@ -12,7 +12,7 @@ import {
   waresOf as waresOfIn,
   WHEN,
 } from "../src/merchants.ts";
-import type { GameVersion } from "../src/version.ts";
+import { atLeast, type GameVersion, VERSIONS } from "../src/version.ts";
 import { itemImage, itemWiki } from "../src/wiki.ts";
 import { assert, assertEquals } from "./assert.ts";
 
@@ -103,6 +103,31 @@ Deno.test("merchants: 0.9.0.1 raised Poison Arrow II from 12 to 25 copper; Wilda
   assertEquals([poison2("0.9.0.2").price, poison2("0.9.0.2").coins], [0.25, { gold: 0, silver: 0, copper: 25 }]);
   assertEquals([poison2(NEW).price, poison2(NEW).coins], [0.12, { gold: 0, silver: 0, copper: 12 }]);
   assertEquals(waresIn(Trader.Wilda, "0.9.0.2"), WARES[Trader.Wilda]);
+});
+
+Deno.test("merchants: 1.0.2.5 and later include Gurb-Gurb's Lantern, with unchanged price and inventory order", () => {
+  const before = structuredClone(STOCK);
+  const latest = waresOfIn(Trader.Gurb, "1.0.2.5");
+  assertEquals(stockOf(Trader.Gurb, "1.0.2.5"), [...STOCK[Trader.Gurb], 110]);
+  assertEquals(latest.map((w) => w.index), [206, 179, 172, 248, 86, 251, 110, 112, 139, 138]);
+  assertEquals(latest.find((w) => w.index === 110), {
+    index: 110,
+    name: "Lantern",
+    price: 3.5,
+    coins: { gold: 0, silver: 3, copper: 50 },
+  });
+  assertEquals(sortWeight(110, "1.0.2.5"), 1996.5);
+  assert(itemWiki("Lantern") && itemImage(110), "the existing Lantern keeps its verified page and picture");
+  for (const version of VERSIONS.filter((v) => !atLeast(v, "1.0.2.5"))) {
+    assert(!stockOf(Trader.Gurb, version).includes(110), version);
+  }
+  assertEquals(stockOf(Trader.Gurb, "1.0.2.6"), stockOf(Trader.Gurb, "1.0.2.5"));
+  for (const being of TRADERS) assertEquals(waresOfIn(being, "1.0.2.6"), waresOfIn(being, "1.0.2.5"), BEING_NAMES[being]);
+  for (const being of TRADERS.filter((b) => b !== Trader.Gurb)) {
+    assertEquals(waresOfIn(being, "1.0.2.5"), waresOfIn(being, "1.0.2.0"), BEING_NAMES[being]);
+  }
+  assertEquals(waresOfIn(-1, "1.0.2.5"), []);
+  assertEquals(STOCK, before, "the baseline stock is not mutated by a selected version");
 });
 
 Deno.test("merchants: the Storage Chest, Grand Mother's magic and her Magus' Shard from stage 30", () => {

@@ -1,4 +1,4 @@
-// Tree liveliness and harvest cost: Mirklurk 1.0.1.5 with historical rules (decompiled GML).
+// Tree liveliness and harvest cost: Mirklurk 1.0.2.6 with historical rules (decompiled GML).
 // Sources: tree harvest menu in gml_Object_UI_Draw_64, tree_initiate / tree_grow in scr_nature,
 // loot drops in gml_Object_obj_tree_Step_0, chopMod values in gml_Object_databank_Alarm_1.
 
@@ -22,7 +22,7 @@ export const isTree = (index: number) =>
 /** [TreeStuff] Fresh0–Fresh4 in UI.ini. */
 export const FRESHNESS = ["Very Fresh", "Fresh", "Half Dead", "Mostly Dead", "Dead"] as const;
 
-/** Every item with a chopMod (the tool bonus). 31 is "Unarmed", the bare-hands fallback; 277, the Flint Dagger, came in 0.9.1.0. */
+/** Every item with a chopMod. Bare hands are 31; Flint Dagger 277 came in 0.9.1.0, Flint Axe 297 in 1.0.1.8. */
 export const CHOP_TOOLS: Record<number, number> = {
   31: 1,
   159: 0.5,
@@ -48,6 +48,7 @@ export const CHOP_TOOLS: Record<number, number> = {
   289: 3,
   290: 1.25,
   295: 1.6,
+  297: 2.2,
 };
 export const UNARMED = 31;
 

@@ -1,6 +1,6 @@
 # MirkMap · Mirklurk World Viewer
 
-**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.1.5**, retaining earlier save support from 0.8.1.5 onward, published at
+**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.2.6**, retaining earlier save support from 0.8.1.5 onward, published at
 **https://map.mirklurk.danteb.com**. Open a character's save folder and it shows:
 
 - the 5×5 world with every zone under its in-game name (`UI.ini [LocTitles]`) and coordinate (`A,1`–`E,5`), each explored zone drawn with
@@ -15,7 +15,7 @@
   explored entrance to see the inside, or a creature, NPC or your own marker to see hit points, attacks, a merchant's wares or your
   wellbeing, inventory and journal.
 
-It follows **Latest**, Mirklurk 1.0.1.5, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
+It follows **Latest**, Mirklurk 1.0.2.6, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
 Survivors and Grand Mother's hut) and its side quest, the Mirkfangs and The Terror, Grand Mother's magic wares, the hidden Magus realm a
 Magus' Shard opens and Magus Clay's end in it, the Storage Chest, and placeables you can flip as you place them. 0.9.1.0 added large flint
 and the Flint Dagger made from it. Each save names the version that wrote it, and MirkMap and the save editor follow it, so a 0.8.1.5 save
@@ -308,8 +308,9 @@ A merchant (Magus Clay, Ranger Bhato, Viend, Commander Tain, Gurb-Gurb, Ihar, Wi
 with them rather than fight them: each ware's icon, its name linked to the wiki and the price of one in gold, silver and copper, in the
 order the game's trade window lists them, with a note on when that merchant offers to trade. Clay and Viend also sell the Storage Chest, a
 chest you place whose contents never get damp or go missing, like Clay's and Bhato's own; Grand Mother sells the Summoning Stone, the magic
-orbs and the Staff of The Fire Eater, and from main quest stage 30 the Magus' Shard. **How trading works** sums up the rules (see below),
-and their hit points and attacks stay one click away under **Hit points and attacks**.
+orbs and the Staff of The Fire Eater, and from main quest stage 30 the Magus' Shard. Under 1.0.2.5 and later rules, Gurb-Gurb also sells the
+existing Lantern, shown at its 3 silver, 50 copper base price; earlier saves keep his previous stock. **How trading works** sums up the
+rules (see below), and their hit points and attacks stay one click away under **Hit points and attacks**.
 
 Click your own marker (**You**) to inspect your character as saved. While you are inside a building, cave or ruin, your marker sits on its
 entrance (labelled below it so the building's name stays readable) and leads inside, where clicking it inspects you. **Hit points** draws
@@ -599,10 +600,12 @@ Restoring a backup undoes edits, not the mark. On a computer that never saved ed
 
 ## Game versions
 
-**Latest is public Mirklurk 1.0.1.5**, Steam build 26967583, announced on 27 November 2026 at 08:15:26 UTC. It follows 1.0.1.0 (build
-26946940), announced on 26 November 2026 at 11:50:32 UTC. That follows public 1.0.0.0 (build 26915460), announced as **Patch 1.0 - Leaving
-Early Access!** on 25 November 2026 at 08:02:15 UTC. That announcement names 1.0; its installed build and save writer name 1.0.0.0. There is
-no active Beta channel.
+**Latest is public Mirklurk 1.0.2.6**, Steam build 27254498, announced on 9 December 2026 at 09:17:53 UTC. It follows 1.0.2.5 (build
+27226369, announced on 8 December 2026 at 08:59:23 UTC), which follows 1.0.2.0 (build 27110335, announced on 3 December 2026 at 08:52:59
+UTC), which follows 1.0.1.8 (build 27081425, announced on 2 December 2026 at 08:07:33 UTC), which follows 1.0.1.5 (build 26967583),
+announced on 27 November 2026 at 08:15:26 UTC, and 1.0.1.0 (build 26946940), announced on 26 November 2026 at 11:50:32 UTC. That follows
+public 1.0.0.0 (build 26915460), announced as **Patch 1.0 - Leaving Early Access!** on 25 November 2026 at 08:02:15 UTC. That announcement
+names 1.0; its installed build and save writer name 1.0.0.0. There is no active Beta channel.
 
 The previous public release was Mirklurk 0.9.6.5 (Steam build 26778843), named in the patch announcement of 19 November 2026 UTC. The
 cumulative comparison against 0.9.5.6 adds three defined items, two creatures, changed Geomancer stats and latent spider-cave content;
@@ -618,17 +621,18 @@ options, two creatures and two functional items, changes travel and skill rules,
 bugs in 0.9.1.0 (21 October). That added large flint and the Flint Dagger to 0.9.0.2 (16 October), which fixed bugs in 0.9.0.1, which
 changed orbs, Magus Clay's armor and a price of 0.9.0.0, released on 14 October 2026 from the 0.8.9.9 beta (`next_version_tester`), which is
 gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's 0.9.0.1's, 0.9.1.2's 0.9.1.0's and
-0.9.5.3's/0.9.5.5's/0.9.5.6's 0.9.5.0's) and of 0.8.1.5, the release before the beta. `src/version.ts` maps **Latest** to a version
-(`CHANNELS`), and **Beta** while Steam has an opt-in beta: when a version is released, pointing Latest at it is the one line to change.
+0.9.5.3's/0.9.5.5's/0.9.5.6's 0.9.5.0's, and 1.0.2.6's 1.0.2.5's) and of 0.8.1.5, the release before the beta. `src/version.ts` maps
+**Latest** to a version (`CHANNELS`), and **Beta** while Steam has an opt-in beta: when a version is released, pointing Latest at it is the
+one line to change.
 
 - **Which rules apply.** A save names the version that wrote it (`VERSION` in `Player.save`, from `save_player`). MirkMap uses the newest
-  rules it has that are no newer than that, so a later build gets 1.0.1.5's and an older one 0.8.1.5's; a save that names no version gets
+  rules it has that are no newer than that, so a later build gets 1.0.2.6's and an older one 0.8.1.5's; a save that names no version gets
   Latest's. For an older save whose version's rules differ from Latest's, a version switch, beside Realistic and in the save editor under
   the character's name, offers the save's own version and **Latest**: pick Latest to see the world as it will be once the current game loads
-  and saves it. A 1.0.1.5 save or one that names no version shows no switch; 1.0.1.0 and earlier saves retain their own rules and offer
-  **Latest**. Older 0.9.5.x saves get a switch, although those older versions still share their own modeled rules. The pick lasts for that
-  character while the page is open, through live reloads; another character follows its own save, and picking the save's own version follows
-  the save again.
+  and saves it. A 1.0.2.5 or 1.0.2.6 save, or one that names no version, shows no switch; 1.0.2.0 and earlier saves retain their own rules
+  and offer **Latest**. Older 0.9.5.x saves get a switch, although those older versions still share their own modeled rules. The pick lasts
+  for that character while the page is open, through live reloads; another character follows its own save, and picking the save's own
+  version follows the save again.
 - **What 0.8.1.5's rules change.** Harvests give `a` to `a+b−1` (`loot_amountchances`), so Cranberries 2–5, 3–8 and 4–11, Watercress up to
   5–12 and Plant Fiber up to 5–14. There is no Survivors' camp, so no guess where it will be (a camp the save already holds still shows).
   Blunt blows stun 12% of the time. Clay and Viend sell no Storage Chest, Viend no Steel Hand Axe, and Wilda and Grand Mother do not trade.
@@ -872,6 +876,73 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
   changing imagery, attribution or the selected two-segment spider marker. `save_player` changes VERSION to 1.0.1.5 with no grid/field
   migration. The accepted post-publication wiki refresh adds Version 1.0.1.5 to the bundled catalog and re-verifies links and image metadata
   on 29 November 2026; all pictures, attribution and game rules remain unchanged.
+- **What 1.0.1.8 changes.** MirkMap recognizes the new save version and the Flint Axe (297): a 1×3, 35-durability one-handed weapon. The
+  editor offers it only under 1.0.1.8 and later rules, including sideways pickup where needed; chopping uses its 2.2 tool bonus
+  (`databank_Alarm_1`, `scr_items`, `UI_Draw_64`). The game crafts it personally from 2 Twine, 1 Branch (Willow) and 1 Flint (Large), with
+  base cost 8 AP and no learning gate. Its effective normalized weight is 0.43, not raw databank weight 1; damage class is Force, attack AP
+  6, aggregate damage 1–3 and base price 0.4 silver. MirkMap does not simulate crafting, damage or carry weight. Serpent Fang's base price
+  falls from 20 to 12.5 silver (1 gold, 2 silver, 50 copper), but it is not stocked in the trader panel, so that panel's prices are
+  unchanged. No general item-price surface is added. The remaining changes are outside modeled behavior: empty Hidden Hollows can return 4
+  Twine, 10 Twig (Willow), not Grass, and 2 Branch (Willow); temporary harvest loot no longer supplies nearby crafting requirements;
+  container/reference cleanup, stale fire menus, torch particles, tool/Codex scrolling and load camera synchronization are fixed. The game
+  recalculates bag contents by item anchor, retaining Clay's Magus Hood's exception. MirkMap already clears serialized item copies by origin
+  and leaves weight rebuilding to the game; it adds no deconstruction or ingredient-consumption simulator. Raft travel becomes 1.4 AP
+  cardinal/2.0 diagonal and sand penalty 6→2; MirkMap does not estimate travel AP. Its existing hourly weather outlook now follows the
+  selected rules: the rain-to-cloud transition changes from `max(.01,.25*(1+rainBalance))` to `max(.02,.275*(1+rainBalance))` in 1.0.1.8,
+  with the unchanged clear roll applied only if that transition fails. Historical forecasts keep the old formula; saved weather is
+  untouched. Simple Shelters can upgrade weak tree shade; saved terrain remains authoritative. The post-Scaal change rejects team-5
+  candidates unconditionally at main-quest stage ≥29 only in eligible `manager_area_Alarm_4` ambient evaluations, not all enemies
+  everywhere; initial generation, saved inhabitants and 1.0.1.5's separate spider-cave revisit rules stay intact. Toadkin Shaman's existing
+  random treasure is dropped separately from corpse meat; mode 5 cannot roll the 1×3 axe. There are no other old item, nature or being stat
+  changes. English item names are regenerated; Spanish/grammar and Deconstruct-label changes add no localization controls. Map environment
+  art, the 404 accepted PNGs, attribution, shield gates and selected spider geometry are unchanged. The post-publication wiki refresh adds
+  verified Flint Axe and Version 1.0.1.8 links and the axe's cropped inventory picture on 2 December 2026; all 404 earlier bundled PNGs
+  remain unchanged. `save_player` writes VERSION 1.0.1.8 with unchanged grid/field schema; synthetic export/edit/undo tests are not a
+  claimed real 1.0.1.8 gameplay fixture.
+- **What 1.0.2.0 changes.** The existing hourly weather outlook reads optional `MDrainCooldown` and, under 1.0.2.0 rules, blocks the
+  cloudy-to-rain roll only if the saved counter is still positive after decrementing through the next hour's turn
+  (`scr_basic_useful::player_endturn`). Older rules ignore it; older saves without it default to zero. The game sets 70–220 end-turns
+  (9h20–29h20 at eight minutes each) when rain finishes fading to zero, not on every assignment of zero rain; hourly rolls can extend the
+  dry interval. MirkMap does not invent an unsaved fade rate or simulate a new random cooldown. The 1.0.1.8 rain-ending odds stay.
+  `save_player` writes VERSION 1.0.2.0 and adds seven optional `[X,Y,locked]` arrays: `equipSETS`, `statSETS`, `craftingSETS`, `fireSETS`,
+  `campfireSETS`, `journalSETS` and `largeTTSETS`; `load_player` checks each key before restoring it. The editor preserves these fields, the
+  cooldown and dynamically saved inventory `locked` state without adding them to older saves or exposing new menu controls. The game's lock
+  buttons apply to eligible player inventories/equipment/stats, skip the configured Close-key sweep, and do not lock dragging or prevent the
+  direct X close; linked menus inherit the lock. Other stored menus mainly gain position persistence. Raft node guards fix
+  missing/non-struct node access without changing 1.4 cardinal/2.0 diagonal AP; MirkMap does not calculate travel AP. More tree-shadow
+  samples, faster cursor reevaluation after menu close and the plant-search interactable guard change no saved terrain, loot, yields or
+  generation here. UI lock/tooltip art and removal of `ost_final` add no map/entity artwork, ordinary HUD or ending claim. All 283 item
+  definitions, 19 nature records, 46 beings, recipes, merchants and existing entity icons remain 1.0.1.8's. Synthetic new save-field
+  export/edit/undo tests establish preservation, not a real 1.0.2.0 gameplay fixture. The accepted post-publication catalog refresh adds the
+  verified Version 1.0.2.0 link and re-verifies 559 public titles and unchanged image mappings on 3 December 2026.
+- **What 1.0.2.5 changes.** Gurb-Gurb (being 26) now sells the existing Lantern (item 110), appended by `scr_menu_related::menu_add` and
+  shown in the trade window's size/price order, with base price 3.5 silver and its existing picture. Earlier rules keep his old stock; other
+  traders, all 283 item/19 nature/46 being definitions, recipes, loot and world generation are unchanged. `save_player` writes VERSION
+  1.0.2.5 with the same schema; the editor retains the optional 1.0.2.0 menu, inventory-lock and rain-cooldown fields. No saved world is
+  regenerated or repaired. The remaining changes are outside MirkMap's modeled actions. The default Drop control (D/controller Down)
+  transfers the whole hovered carried-inventory item/stack, with no explicit added AP charge; the chosen ground cell may be the player's own
+  tile or an ordinary ground-loot pile. Keyboard held repeats are UI-alarm throttled; controller uses a press. Defaults/runtime use
+  `DropItem`, but the keyboard display reads `DropItems` and neither new binding row has a writer case, so reliable persisted rebinding is
+  not claimed (`scr_startups`, cursor Step, UI Draw, `scr_mapcreations`, `scr_items`). Holding Highlight (default Left Shift/controller
+  right shoulder) while burning fuel caps the batch by inventory footprint: area 1–2 → 6 units, 3 → 4, 4 → 3, 5+ → 2, also limited by stack
+  size. Attempt AP is 1 + 0.4 per additional unit (1–3 AP), not a new success probability; the existing player-target torch-lighting path
+  exits before normal fuel-stack consumption. Crawl to Safety relaxes its distance requirement at attempt 64 and falls back to the original
+  position at attempt 128; it does not guarantee relocation. Its new 0.01 wellbeing initialization is not a hit-point count
+  (`obj_menu_Draw_64`). Explicit-instance nearest-free helpers and the controller `Pad/StrictMove` read fix change no world-generation
+  rules. Help arrays add two entries but retain 35 visible Codex categories; seven UI.ini files each add three keys, without wholesale
+  translation replacement. All retained art/audio is unchanged; the sole added, unreferenced `spr_soundtrack` graphic establishes no new
+  gameplay UI and is not map art. The audited binary SHA256 is `F8049A73E598EE0EEA3000D0D5858049D07CC48A0904C8C2E451D66100789488`. These are
+  source-confirmed facts, not gameplay reproductions. The accepted post-publication catalog refresh adds the verified Version 1.0.2.5 link
+  and re-verifies 560 public titles and unchanged image mappings on 8 December 2026.
+- **What 1.0.2.6 changes.** MirkMap recognizes the new save version and keeps 1.0.2.5's rules, including Gurb-Gurb's Lantern. The game fixes
+  carried-weight accounting after burning several fuel units, without changing the batch caps or AP cost. It also fixes stacking, splitting,
+  transferring and consuming items in Clay's Magus Hood's 3×3 magic pocket: the contents weigh nothing, while the hood's own base weight
+  remains 0.6. MirkMap does not calculate carry weight or simulate burning; the editor preserves inventory fields and leaves weight
+  reconstruction to the game's loader (`scr_items`, `scr_saveload`, UI Draw). Closing an emptied temporary stash no longer closes another
+  inventory through the container's Destroy event (`menu_close`, `obj_container`); this is a runtime menu fix, not a new saved field.
+  `save_player` writes VERSION 1.0.2.6 with the same schema, retaining the optional menu, inventory-lock and rain-cooldown fields. Item,
+  nature and being definitions, prices, merchant stock, recipes, loot, world generation, all 35 language files and artwork are unchanged.
+  The Drop-key rebinding caveat remains. New wiki version links will follow the accepted publication.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
@@ -880,10 +951,11 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
 
 ## How the guesses work
 
-All rules below were read from the decompiled game (UndertaleModCli, public 1.0.1.5 compared against 1.0.1.0, then 1.0.0.0, which was
-compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons against 0.9.5.6's, 0.9.5.5's, 0.9.5.3's, 0.9.5.0's, 0.9.2.0's,
-0.9.1.2's, 0.9.1.0's, 0.9.0.2's, 0.9.0.1's, 0.9.0.0's, 0.8.9.9's and 0.8.1.5's); the entry names are given so they can be re-checked after
-an update. Where 0.8.1.5's differ, [Game versions](#game-versions) says how.
+All rules below were read from the decompiled game (UndertaleModCli, public 1.0.2.6, binary SHA256
+`DD6AC64B264343932484CD2CACF8CEE6E2C3C9B2886DC021F0C15928FD45C257`, compared against 1.0.2.5, then 1.0.2.0, 1.0.1.8 and 1.0.1.5, then
+1.0.1.0 and 1.0.0.0, which was compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons against 0.9.5.6's, 0.9.5.5's, 0.9.5.3's,
+0.9.5.0's, 0.9.2.0's, 0.9.1.2's, 0.9.1.0's, 0.9.0.2's, 0.9.0.1's, 0.9.0.0's, 0.8.9.9's and 0.8.1.5's); the entry names are given so they can
+be re-checked after an update. Where 0.8.1.5's differ, [Game versions](#game-versions) says how.
 
 Historical save rules remain versioned; the release never regenerates a saved world.
 
@@ -929,7 +1001,7 @@ is the root part. The harvest menu (`gml_Object_UI_Draw_64`) shows freshness `ro
 `24 × size ÷ (round(max(0.1, 1 − life) × 10) × 0.5)` AP, so a dead trunk costs a tenth of a living one. Trunks are then multiplied by
 `1.33 + size` (Elderwort uses `8 × size` for its stem and `4 × size` for branches instead). The cost is capped at 32, multiplied by 1.2 for
 Cypress and 2 for Trollgnarl, divided by the tool's `chopMod` (`gml_Object_databank_Alarm_1`; e.g. Iron Hand Axe 3, Steel Felling Axe 4.2,
-0.9.1.0's Flint Dagger 1.2, bare hands 1), and rounded to 0.2 AP (at least 0.2). A felled trunk drops
+0.9.1.0's Flint Dagger 1.2, 1.0.1.8's Flint Axe 2.2, bare hands 1), and rounded to 0.2 AP (at least 0.2). A felled trunk drops
 `ceil(size × trunk sprite height ÷ 16) + 1` logs, or branches when its size is under 0.2 (`gml_Object_obj_tree_Step_0`). The wood is wet by
 `life − 0.5`, so dead wood is dry.
 
@@ -1007,26 +1079,28 @@ warm to the core, well fed, well rested and stamina boost show the turns left on
 `item_draw_cost` (`gml_GlobalScript_scr_items`) splits a price: 1 gold = 10 silver = 1,000 copper.
 
 **Time and weather** (`src/weather.ts`). `manager_day` holds one clock and one sky for the whole world; `Player.save` stores them as
-`MDminute`, `MDday`, `MDtemperature`, `MDweather`, `MDcloud`, `MDrain` and `MDrainBalance` (`gml_GlobalScript_scr_saveload`), with no zone
-of their own. Every turn `player_endturn` (`gml_GlobalScript_scr_basic_useful`) adds 8 minutes; a new game starts at 07:00
-(`gml_Object_manager_day_Create_0`), and at hour 24 `gml_Object_manager_day_Step_0` sets the minute to 0 and starts a new day, dropping day
-1's leftover 4 minutes, so from day 2 every minute is a multiple of 8. The labels are the dial tooltip's (`gml_Object_UI_Draw_64`,
-`UI.ini [Time]`): Dawn from 04:00, Sunrise 06:00, Morning 08:00, Midday 11:00, Afternoon 14:00, Sunset 17:00, Dusk 20:00 and Night 22:00, or
-_Unknown Time_ in `area_is_dungeonlike` areas. Its countdown is to Dusk from 06:00 to 20:00 and to Sunrise otherwise; the game rounds
-minutes ÷ 8 down, so on day 1 it reads one turn short, and the viewer counts the turns it really takes. "Sleep until Sunrise" is offered
-from 20:00 to 06:00 (`gml_GlobalScript_scr_menu_related`). `localWeather` is 0 clear, 1 cloudy or 2 rain, with `cloudPower` 1 while cloudy
-or raining. Each turn the rain balance rises by 1/180 while `rainPower > 0` and falls by 1/360 otherwise, within −1…1, so it settles where
-about a third of turns are rainy. Only when the hour ticks over may the weather change, with `b` that balance: Clear turns Cloudy with
-max(2%, 12% × (1 − b)); Cloudy clears with max(2%, 10% × (1 + b)), else rain starts with max(2%, 30% × (1 − b)) at a strength of 0.08–1
-(never while `daysAlive` is under 2 on Easy or Medium); Rain eases back to Cloudy with max(1%, 25% × (1 + b)), else clears at once with
-max(1%, 5% × (1 + b)), else its strength drifts by up to ±0.1. Leaving Rain fades the rain out over a few turns (`rainFadePower`, which is
-not saved: a save made mid-fade keeps that drizzle until the weather next changes). The odds shown use the balance as it will be at that
-hour's turn. Rain is called light up to 0.2 (the soft rain sound) and heavy from 0.725 (the largest splashes,
-`gml_Object_manager_day_Step_0`). Rain only wets you, and your containers' contents, in `area_is_outside` areas (`player_rained_upon`,
-`gml_Object_obj_container_Alarm_1`; `gml_GlobalScript_scr_map_and_weather`); the temperature word is `temperature_get_label` on
-`MDtemperature`, and the thermometer's colour is the game's frame `floor(6.99 × temperature)`; underground the air is always 0.35, Cold
-(`player_gets_all_wet`). Spider cave area 13 joins `area_is_dungeonlike` only in public 1.0; 0.9.6.5 and 0.9.9.7 rules retain sheltered
-exposure. The viewer's explanatory note follows the selected rules without replacing saved time, weather, warmth or wetness.
+`MDminute`, `MDday`, `MDtemperature`, `MDweather`, `MDcloud`, `MDrain`, `MDrainBalance` and optional `MDrainCooldown` since 1.0.2.0
+(`gml_GlobalScript_scr_saveload`), with no zone of their own. Every turn `player_endturn` (`gml_GlobalScript_scr_basic_useful`) adds 8
+minutes; a new game starts at 07:00 (`gml_Object_manager_day_Create_0`), and at hour 24 `gml_Object_manager_day_Step_0` sets the minute to 0
+and starts a new day, dropping day 1's leftover 4 minutes, so from day 2 every minute is a multiple of 8. The labels are the dial tooltip's
+(`gml_Object_UI_Draw_64`, `UI.ini [Time]`): Dawn from 04:00, Sunrise 06:00, Morning 08:00, Midday 11:00, Afternoon 14:00, Sunset 17:00, Dusk
+20:00 and Night 22:00, or _Unknown Time_ in `area_is_dungeonlike` areas. Its countdown is to Dusk from 06:00 to 20:00 and to Sunrise
+otherwise; the game rounds minutes ÷ 8 down, so on day 1 it reads one turn short, and the viewer counts the turns it really takes. "Sleep
+until Sunrise" is offered from 20:00 to 06:00 (`gml_GlobalScript_scr_menu_related`). `localWeather` is 0 clear, 1 cloudy or 2 rain, with
+`cloudPower` 1 while cloudy or raining. Each turn the rain balance rises by 1/180 while `rainPower > 0` and falls by 1/360 otherwise, within
+−1…1, so it settles where about a third of turns are rainy. Only when the hour ticks over may the weather change, with `b` that balance:
+Clear turns Cloudy with max(2%, 12% × (1 − b)); Cloudy clears with max(2%, 10% × (1 + b)), else rain starts with max(2%, 30% × (1 − b)) at a
+strength of 0.08–1 (never while `daysAlive` is under 2 on Easy or Medium, or under 1.0.2.0 rules while the saved cooldown remains positive
+after that turn's decrement); Rain eases back to Cloudy with max(2%, 27.5% × (1 + b)) under 1.0.1.8 and later rules, or max(1%, 25% × (1 +
+b)) under earlier rules, else clears at once with max(1%, 5% × (1 + b)), else its strength drifts by up to ±0.1. Leaving Rain fades the rain
+out over a few turns (`rainFadePower`, which is not saved: a save made mid-fade keeps that drizzle until the weather next changes). The odds
+shown use the balance as it will be at that hour's turn. Rain is called light up to 0.2 (the soft rain sound) and heavy from 0.725 (the
+largest splashes, `gml_Object_manager_day_Step_0`). Rain only wets you, and your containers' contents, in `area_is_outside` areas
+(`player_rained_upon`, `gml_Object_obj_container_Alarm_1`; `gml_GlobalScript_scr_map_and_weather`); the temperature word is
+`temperature_get_label` on `MDtemperature`, and the thermometer's colour is the game's frame `floor(6.99 × temperature)`; underground the
+air is always 0.35, Cold (`player_gets_all_wet`). Spider cave area 13 joins `area_is_dungeonlike` only in public 1.0; 0.9.6.5 and 0.9.9.7
+rules retain sheltered exposure. The viewer's explanatory note follows the selected rules without replacing saved time, weather, warmth or
+wetness.
 
 **Armor and equipment** (`src/armor.ts`). `Player.save` lists the 16 equipment slots of `myEquips` in order (two weapon sets of main and off
 hand, then helmet, hood, shirt, vest, backpack, belt, pants, leg armor, gloves, cloak, socks and footwear;

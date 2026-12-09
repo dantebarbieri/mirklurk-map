@@ -1,4 +1,4 @@
-// Time of day and weather as the game keeps them (Mirklurk 1.0.1.5, with historical exposure rules): one `manager_day` for the whole world, saved once per
+// Time of day and weather as the game keeps them (Mirklurk 1.0.2.6, with historical rules): one `manager_day` for the whole world, saved once per
 // character in Player.save (gml_GlobalScript_scr_saveload). Pure functions, shared with anything that reads or writes those keys.
 //
 // Every turn (`player_endturn` in gml_GlobalScript_scr_basic_useful) adds 8 minutes and moves the rain balance; when the hour
@@ -29,6 +29,8 @@ export interface Sky {
   rain: number;
   /** Rain balance (`rainBalance`), −1 to 1: up while it rains, down while it is dry; it tilts the weather odds back. */
   rainBalance: number;
+  /** End-turns of rain cooldown left, saved since 1.0.2.0; absent in older saves (the game keeps its default zero). */
+  rainCooldown?: number;
 }
 
 /** Player.save key of each `Sky` field. MDrainBalance is missing from older saves (the loader then keeps 0). */
@@ -40,6 +42,7 @@ export const SKY_KEYS = {
   cloud: "MDcloud",
   rain: "MDrain",
   rainBalance: "MDrainBalance",
+  rainCooldown: "MDrainCooldown",
 } as const satisfies Record<keyof Sky, string>;
 
 /** Minutes per turn (`minute += 8`). */
@@ -67,6 +70,7 @@ export function parseSky(p: Rec): Sky | undefined {
     cloud: num(p[SKY_KEYS.cloud]),
     rain: num(p[SKY_KEYS.rain]),
     rainBalance: num(p[SKY_KEYS.rainBalance]),
+    ...(finite(p[SKY_KEYS.rainCooldown]) ? { rainCooldown: num(p[SKY_KEYS.rainCooldown]) } : {}),
   };
 }
 
@@ -185,38 +189,42 @@ export interface Outlook {
   clear: number;
   cloudy: number;
   rain: number;
-  /** Rain cannot start yet: the first two days (daysAlive under 2) on Easy or Medium. */
+  /** Rain cannot start at the next check: the early-game guard or a still-positive 1.0.2.0 cooldown. */
   rainBlocked: boolean;
+  /** Saved cooldown projected to that check, after its turn's decrement; zero under older rules. */
+  rainCooldown: number;
 }
 
 /**
  * The odds at the next hourly check (`player_endturn`), from the balance at that moment:
  *  - Clear turns Cloudy with max(2%, 12% × (1 − balance)).
  *  - Cloudy clears with max(2%, 10% × (1 + balance)); otherwise rain starts with max(2%, 30% × (1 − balance)) — never while
- *    daysAlive < 2 on Easy or Medium (GAMEDIFF ≤ 2).
- *  - Rain eases back to Cloudy with max(1%, 25% × (1 + balance)); otherwise it clears at once with max(1%, 5% × (1 + balance)),
+ *    daysAlive < 2 on Easy or Medium (GAMEDIFF ≤ 2), or while a 1.0.2.0 rain cooldown remains after decrementing that turn.
+ *  - Rain eases back to Cloudy with max(2%, 27.5% × (1 + balance)) since 1.0.1.8, formerly max(1%, 25% × (1 + balance));
+ *    otherwise it clears at once with max(1%, 5% × (1 + balance)),
  *    or keeps raining a little stronger or weaker (±0.1).
  * `difficulty` is `myDiff` (1 Easy, 2 Medium, 3 Hard); new games default to Medium.
  */
-export function weatherOutlook(sky: Sky, daysAlive: number, difficulty = 2): Outlook {
+export function weatherOutlook(sky: Sky, daysAlive: number, difficulty = 2, rules: GameVersion = NEWEST): Outlook {
   const { minute } = clock(sky);
   const turns = turnsToNextHour(minute);
   const b = balanceAfter(sky.rainBalance, sky.rain, turns);
-  const rainBlocked = daysAlive < 2 && difficulty <= 2;
+  const rainCooldown = atLeast(rules, "1.0.2.0") ? Math.max(0, (sky.rainCooldown ?? 0) - turns) : 0;
+  const rainBlocked = (daysAlive < 2 && difficulty <= 2) || rainCooldown > 0;
   let clear = 0, cloudy = 0, rain = 0;
   if (sky.weather === Weather.Cloudy) {
     clear = Math.max(0.02, 0.1 * (1 + b));
     rain = rainBlocked ? 0 : (1 - clear) * Math.max(0.02, 0.3 * (1 - b));
     cloudy = 1 - clear - rain;
   } else if (sky.weather === Weather.Rain) {
-    cloudy = Math.max(0.01, 0.25 * (1 + b));
+    cloudy = atLeast(rules, "1.0.1.8") ? Math.max(0.02, 0.275 * (1 + b)) : Math.max(0.01, 0.25 * (1 + b));
     clear = (1 - cloudy) * Math.max(0.01, 0.05 * (1 + b));
     rain = 1 - cloudy - clear;
   } else {
     cloudy = Math.max(0.02, 0.12 * (1 - b));
     clear = 1 - cloudy;
   }
-  return { turns, balance: b, clear, cloudy, rain, rainBlocked };
+  return { turns, balance: b, clear, cloudy, rain, rainBlocked, rainCooldown };
 }
 
 /** Which way the rain balance tilts the odds, and where it is heading. */

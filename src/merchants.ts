@@ -1,4 +1,4 @@
-// What the traders sell and how trading works, audited through Mirklurk 1.0.1.5 (unchanged since 0.9.0.1), 0.8.9.9 and 0.8.1.5
+// What the traders sell and how trading works, audited through Mirklurk 1.0.2.6 with historical stock and price rules
 // (decompiled GML). References name the source entry.
 
 import { type Coins, coinsView, priceCoins } from "./coins.ts";
@@ -16,7 +16,7 @@ export const MAGUS_SHARD = 262;
 
 /**
  * Each trader's stock in 0.8.9.9, in the order `menu_add` (gml_GlobalScript_scr_menu_related, menu type 8) adds it: one new item
- * of each, rebuilt every time the trade window opens. See `stockOf` for 0.8.1.5's.
+ * of each, rebuilt every time the trade window opens. See `stockOf` for historical removals and later additions.
  */
 export const STOCK: Readonly<Record<number, readonly number[]>> = {
   [Trader.Clay]: [140, 32, 84, 85, 86, 27, 45, 14, 57, 44, 41, 275, 113, 115, 114, 112, 156],
@@ -40,6 +40,7 @@ const ADDED_IN_0899: Readonly<Record<number, readonly number[] | "all">> = {
 /** A trader's stock under `rules`, in menu_add's order; empty for a being that does not trade then. */
 export function stockOf(being: number, rules: GameVersion): readonly number[] {
   const stock = STOCK[being] ?? [];
+  if (being === Trader.Gurb && atLeast(rules, "1.0.2.5")) return [...stock, 110];
   if (atLeast(rules, "0.8.9.9")) return stock;
   const added = ADDED_IN_0899[being];
   return added === "all" ? [] : added ? stock.filter((i) => !added.includes(i)) : stock;
@@ -70,6 +71,7 @@ const WARE_DATA: Readonly<Record<number, readonly [price: number, w: number, h: 
   86: [2, 1, 2, 13], // Sickness Cure
   105: [6.5, 2, 4, 17], // Longbow (Cypress)
   106: [10, 2, 4, 17], // Longbow (Yew)
+  110: [3.5, 1, 2, 21], // Lantern
   112: [10, 1, 2, 27], // Lamp Oil
   113: [0.75, 2, 1, 27], // Cloth Repair Kit
   114: [0.45, 1, 2, 27], // Wood Repair Kit

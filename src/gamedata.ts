@@ -376,6 +376,7 @@ export const ITEM_NAMES: Record<number, string> = {
   294: "Well Tailored Pants",
   295: "Hand Sickle",
   296: "Sturdy Shortbow",
+  297: "Flint Axe",
 };
 
 /** [DamageClasses] in UI.ini: damage class names keyed by damageClass value. */
