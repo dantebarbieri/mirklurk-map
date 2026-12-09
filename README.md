@@ -942,7 +942,8 @@ one line to change.
   inventory through the container's Destroy event (`menu_close`, `obj_container`); this is a runtime menu fix, not a new saved field.
   `save_player` writes VERSION 1.0.2.6 with the same schema, retaining the optional menu, inventory-lock and rain-cooldown fields. Item,
   nature and being definitions, prices, merchant stock, recipes, loot, world generation, all 35 language files and artwork are unchanged.
-  The Drop-key rebinding caveat remains. New wiki version links will follow the accepted publication.
+  The Drop-key rebinding caveat remains. The accepted post-publication catalog refresh adds the verified Version 1.0.2.6 link and
+  re-verifies 561 public titles and unchanged image mappings on 9 December 2026.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
