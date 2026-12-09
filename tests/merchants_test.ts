@@ -12,7 +12,7 @@ import {
   waresOf as waresOfIn,
   WHEN,
 } from "../src/merchants.ts";
-import { type GameVersion, VERSIONS } from "../src/version.ts";
+import { atLeast, type GameVersion, VERSIONS } from "../src/version.ts";
 import { itemImage, itemWiki } from "../src/wiki.ts";
 import { assert, assertEquals } from "./assert.ts";
 
@@ -105,7 +105,7 @@ Deno.test("merchants: 0.9.0.1 raised Poison Arrow II from 12 to 25 copper; Wilda
   assertEquals(waresIn(Trader.Wilda, "0.9.0.2"), WARES[Trader.Wilda]);
 });
 
-Deno.test("merchants: only 1.0.2.5 adds the existing Lantern to Gurb-Gurb, with its price and inventory order", () => {
+Deno.test("merchants: 1.0.2.5 and later include Gurb-Gurb's Lantern, with unchanged price and inventory order", () => {
   const before = structuredClone(STOCK);
   const latest = waresOfIn(Trader.Gurb, "1.0.2.5");
   assertEquals(stockOf(Trader.Gurb, "1.0.2.5"), [...STOCK[Trader.Gurb], 110]);
@@ -118,9 +118,11 @@ Deno.test("merchants: only 1.0.2.5 adds the existing Lantern to Gurb-Gurb, with 
   });
   assertEquals(sortWeight(110, "1.0.2.5"), 1996.5);
   assert(itemWiki("Lantern") && itemImage(110), "the existing Lantern keeps its verified page and picture");
-  for (const version of VERSIONS.filter((v) => v !== "1.0.2.5")) {
+  for (const version of VERSIONS.filter((v) => !atLeast(v, "1.0.2.5"))) {
     assert(!stockOf(Trader.Gurb, version).includes(110), version);
   }
+  assertEquals(stockOf(Trader.Gurb, "1.0.2.6"), stockOf(Trader.Gurb, "1.0.2.5"));
+  for (const being of TRADERS) assertEquals(waresOfIn(being, "1.0.2.6"), waresOfIn(being, "1.0.2.5"), BEING_NAMES[being]);
   for (const being of TRADERS.filter((b) => b !== Trader.Gurb)) {
     assertEquals(waresOfIn(being, "1.0.2.5"), waresOfIn(being, "1.0.2.0"), BEING_NAMES[being]);
   }

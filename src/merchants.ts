@@ -1,4 +1,4 @@
-// What the traders sell and how trading works, audited through Mirklurk 1.0.2.5 with historical stock and price rules
+// What the traders sell and how trading works, audited through Mirklurk 1.0.2.6 with historical stock and price rules
 // (decompiled GML). References name the source entry.
 
 import { type Coins, coinsView, priceCoins } from "./coins.ts";
