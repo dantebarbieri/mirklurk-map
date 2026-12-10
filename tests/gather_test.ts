@@ -14,7 +14,7 @@ import { ITEM_NAMES } from "../src/gamedata.ts";
 import { LAYERS } from "../src/objects.ts";
 import { TILES } from "../src/rules.ts";
 import { entityWiki, itemImage, wikiUrl } from "../src/wiki.ts";
-import type { GameVersion } from "../src/version.ts";
+import { type GameVersion, VERSIONS } from "../src/version.ts";
 
 const NEW: GameVersion = "0.8.9.9", OLD: GameVersion = "0.8.1.5";
 const gatherAt = (tile: number, rules: GameVersion = NEW) => gatherAtIn(tile, rules);
@@ -86,6 +86,56 @@ Deno.test("gather: details name the yield, unripe and refilling states and lefto
   assertEquals(gatherDetail(gatherAt(145)!, 7), "searched; refills in about 7 days");
   assertEquals(gatherDetail(gatherAt(146)!, 99), "searched; what was left lies in its ground loot");
   assertEquals(gatherDetail(gatherAt(74)!, 99), "harvested; what was left lies in its ground loot");
+});
+
+Deno.test("gather: 1.0.2.7 turnips need growth, preserving both looks and every earlier version's yields", () => {
+  for (const rules of VERSIONS) {
+    const yields: ([number, number] | null)[] = rules === "1.0.2.7"
+      ? [null, null, [1, 1], [1, 1], [2, 2]]
+      : [[1, 1], [1, 1], [1, 1], [2, 2], [2, 2]];
+    for (const start of [150, 155]) {
+      for (let stage = 0; stage < 5; stage++) {
+        assertEquals(
+          gatherAt(start + stage, rules),
+          { kind: "turnip", stage, item: 221, amount: yields[stage] },
+          `${rules} tile ${start + stage}`,
+        );
+      }
+    }
+  }
+  assertEquals(gatherDetail(gatherAt(150, "1.0.2.7")!), "no turnips yet (sprouting)");
+  assertEquals(gatherDetail(gatherAt(156, "1.0.2.7")!), "no turnips yet (young)");
+  assertEquals(gatherDetail(gatherAt(153, "1.0.2.7")!), "Turnip x1 (grown)");
+  assertEquals(gatherDetail(gatherAt(159, "1.0.2.7")!), "Turnip x2 (full grown)");
+  assertEquals(gatherDetail(gatherAt(150, "1.0.2.7")!, 99), "harvested; what was left lies in its ground loot");
+  for (const tile of [147, 148, 160, 162, 164, 170, 179, 73, 79, 145, 146]) {
+    assertEquals(gatherAt(tile, "1.0.2.7"), gatherAt(tile, "1.0.2.6"), `unrelated tile ${tile}`);
+  }
+});
+
+Deno.test("gather: 1.0.2.7 unripe turnip marks retain saved tiles and sort below positive yields", () => {
+  const data = new Uint32Array(TILES * TILES);
+  const tiles = [150, 151, 152, 153, 154, 155, 156, 157, 158, 159];
+  tiles.forEach((tile, i) => data[i] = tile | 0x10000000);
+  const before = data.slice();
+  const marks = gatherMarks({ w: TILES, h: TILES, data }, undefined, "1.0.2.7");
+  assertEquals(marks.length, 10);
+  assertEquals(marks.filter((m) => m.kind === "gather turnip unripe").map((m) => m.x), [8, 24, 88, 104]);
+  assertEquals(marks[0].detail, "no turnips yet (sprouting)");
+  assertEquals(marks[3].detail, "Turnip x1 (grown)");
+  assertEquals([...marks].sort(gatherOrder).map((m) => m.gather!.amount), [
+    [2, 2],
+    [2, 2],
+    [1, 1],
+    [1, 1],
+    [1, 1],
+    [1, 1],
+    null,
+    null,
+    null,
+    null,
+  ]);
+  assertEquals(data, before);
 });
 
 Deno.test("gather: one mark per tile at its centre, with mirrored tiles and LootData", () => {

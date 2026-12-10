@@ -1266,7 +1266,7 @@ const LAYER_TIPS: Partial<Record<Switch, string>> = {
   vines: "Rift Vines and the ground they cover: slower to cross than brambles, and they scratch you",
   sharp: "Sharp ground, such as the ring around Fort Solid's clearing: the worst footing of the three, making each step cost more AP",
   calmia: "Calmia, harvested for 1–3 Calmia Roots",
-  turnips: "Turnips: one, or two from a grown plant",
+  turnips: "Turnips: yield depends on growth stage and selected game rules",
   cranberries: "Cranberry shrubs: berries once grown, more the bigger the shrub",
   watercress: "Watercress in shallow water, more the bigger the patch",
   lilies: "Flowering lilypads, harvested for Water Lilies",

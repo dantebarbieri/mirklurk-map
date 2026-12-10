@@ -279,7 +279,9 @@ function gatherView(g: Gather, rules: GameVersion, areaType?: number): HTMLEleme
     ];
   }
   const growth: Partial<Record<GatherKind, string>> = {
-    turnip: "From stage 4 a turnip gives two instead of one.",
+    turnip: atLeast(rules, "1.0.2.7")
+      ? "No turnips at stages 1 and 2, one at stages 3 and 4, and two when full grown."
+      : "From stage 4 a turnip gives two instead of one.",
     cranberry: `Berries come at stage 3: ${berries}, then ${more}, and ${most} when full grown.`,
     cress: `The bigger the patch, the more: ${cress} at stage 1, up to ${cressMost} at stage 5.`,
     lily: "A lilypad flowers at stage 4 (one Water Lily) and 5 (two); younger pads give none.",
@@ -296,7 +298,7 @@ function gatherView(g: Gather, rules: GameVersion, areaType?: number): HTMLEleme
     h(
       "p",
       { class: "muted" },
-      "Base amounts, lower counts likelier; Green Fingers can add one more. Plants grow, spread and die back as turns pass and when you return, so this is the plant as saved.",
+      "Base amounts, lower counts likelier; Green Fingers can add one more to a nonempty harvest. Plants grow, spread and die back as turns pass and when you return, so this is the plant as saved.",
     ),
     h("p", {}, wikiLink(wikiUrl("Plant harvesting"), "How plant harvesting works")),
   ].filter((e): e is HTMLElement => !!e);
