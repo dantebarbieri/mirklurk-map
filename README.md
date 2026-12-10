@@ -956,7 +956,8 @@ one line to change.
   the singular `DropItem` key (`scr_startups`), fixing the previous caveat without changing default D/controller Down or the drop action.
   These interaction/input actions are not simulated by MirkMap. `save_player` writes VERSION 1.0.2.7 with the same schema; optional fields
   and saved grids remain intact. Databases, merchant stock/prices, world generation, unrelated loot, all 35 language files and artwork are
-  unchanged. Wiki version links will follow accepted publication.
+  unchanged. The accepted post-publication catalog refresh adds the verified Version 1.0.2.7 link and re-verifies 562 public titles and
+  unchanged image mappings on 10 December 2026.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
