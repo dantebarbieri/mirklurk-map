@@ -1,6 +1,6 @@
 # MirkMap · Mirklurk World Viewer
 
-**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.2.6**, retaining earlier save support from 0.8.1.5 onward, published at
+**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.2.7**, retaining earlier save support from 0.8.1.5 onward, published at
 **https://map.mirklurk.danteb.com**. Open a character's save folder and it shows:
 
 - the 5×5 world with every zone under its in-game name (`UI.ini [LocTitles]`) and coordinate (`A,1`–`E,5`), each explored zone drawn with
@@ -15,7 +15,7 @@
   explored entrance to see the inside, or a creature, NPC or your own marker to see hit points, attacks, a merchant's wares or your
   wellbeing, inventory and journal.
 
-It follows **Latest**, Mirklurk 1.0.2.6, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
+It follows **Latest**, Mirklurk 1.0.2.7, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
 Survivors and Grand Mother's hut) and its side quest, the Mirkfangs and The Terror, Grand Mother's magic wares, the hidden Magus realm a
 Magus' Shard opens and Magus Clay's end in it, the Storage Chest, and placeables you can flip as you place them. 0.9.1.0 added large flint
 and the Flint Dagger made from it. Each save names the version that wrote it, and MirkMap and the save editor follow it, so a 0.8.1.5 save
@@ -600,12 +600,13 @@ Restoring a backup undoes edits, not the mark. On a computer that never saved ed
 
 ## Game versions
 
-**Latest is public Mirklurk 1.0.2.6**, Steam build 27254498, announced on 9 December 2026 at 09:17:53 UTC. It follows 1.0.2.5 (build
-27226369, announced on 8 December 2026 at 08:59:23 UTC), which follows 1.0.2.0 (build 27110335, announced on 3 December 2026 at 08:52:59
-UTC), which follows 1.0.1.8 (build 27081425, announced on 2 December 2026 at 08:07:33 UTC), which follows 1.0.1.5 (build 26967583),
-announced on 27 November 2026 at 08:15:26 UTC, and 1.0.1.0 (build 26946940), announced on 26 November 2026 at 11:50:32 UTC. That follows
-public 1.0.0.0 (build 26915460), announced as **Patch 1.0 - Leaving Early Access!** on 25 November 2026 at 08:02:15 UTC. That announcement
-names 1.0; its installed build and save writer name 1.0.0.0. There is no active Beta channel.
+**Latest is public Mirklurk 1.0.2.7**, Steam build 27287517, announced on 10 December 2026 at 12:35:11 UTC. It follows 1.0.2.6 (build
+27254498, announced on 9 December 2026 at 09:17:53 UTC), which follows 1.0.2.5 (build 27226369, announced on 8 December 2026 at 08:59:23
+UTC), which follows 1.0.2.0 (build 27110335, announced on 3 December 2026 at 08:52:59 UTC), which follows 1.0.1.8 (build 27081425, announced
+on 2 December 2026 at 08:07:33 UTC), which follows 1.0.1.5 (build 26967583), announced on 27 November 2026 at 08:15:26 UTC, and 1.0.1.0
+(build 26946940), announced on 26 November 2026 at 11:50:32 UTC. That follows public 1.0.0.0 (build 26915460), announced as **Patch 1.0 -
+Leaving Early Access!** on 25 November 2026 at 08:02:15 UTC. That announcement names 1.0; its installed build and save writer name 1.0.0.0.
+There is no active Beta channel.
 
 The previous public release was Mirklurk 0.9.6.5 (Steam build 26778843), named in the patch announcement of 19 November 2026 UTC. The
 cumulative comparison against 0.9.5.6 adds three defined items, two creatures, changed Geomancer stats and latent spider-cave content;
@@ -626,13 +627,13 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
 one line to change.
 
 - **Which rules apply.** A save names the version that wrote it (`VERSION` in `Player.save`, from `save_player`). MirkMap uses the newest
-  rules it has that are no newer than that, so a later build gets 1.0.2.6's and an older one 0.8.1.5's; a save that names no version gets
+  rules it has that are no newer than that, so a later build gets 1.0.2.7's and an older one 0.8.1.5's; a save that names no version gets
   Latest's. For an older save whose version's rules differ from Latest's, a version switch, beside Realistic and in the save editor under
   the character's name, offers the save's own version and **Latest**: pick Latest to see the world as it will be once the current game loads
-  and saves it. A 1.0.2.5 or 1.0.2.6 save, or one that names no version, shows no switch; 1.0.2.0 and earlier saves retain their own rules
-  and offer **Latest**. Older 0.9.5.x saves get a switch, although those older versions still share their own modeled rules. The pick lasts
-  for that character while the page is open, through live reloads; another character follows its own save, and picking the save's own
-  version follows the save again.
+  and saves it. A 1.0.2.7 save, or one that names no version, shows no switch; all earlier saves, including 1.0.2.5 and 1.0.2.6, retain
+  their own harvest rules and offer **Latest**. Older 0.9.5.x saves get a switch, although those older versions still share their own
+  modeled rules. The pick lasts for that character while the page is open, through live reloads; another character follows its own save, and
+  picking the save's own version follows the save again.
 - **What 0.8.1.5's rules change.** Harvests give `a` to `a+b−1` (`loot_amountchances`), so Cranberries 2–5, 3–8 and 4–11, Watercress up to
   5–12 and Plant Fiber up to 5–14. There is no Survivors' camp, so no guess where it will be (a camp the save already holds still shows).
   Blunt blows stun 12% of the time. Clay and Viend sell no Storage Chest, Viend no Steel Hand Axe, and Wilda and Grand Mother do not trade.
@@ -923,17 +924,18 @@ one line to change.
   transfers the whole hovered carried-inventory item/stack, with no explicit added AP charge; the chosen ground cell may be the player's own
   tile or an ordinary ground-loot pile. Keyboard held repeats are UI-alarm throttled; controller uses a press. Defaults/runtime use
   `DropItem`, but the keyboard display reads `DropItems` and neither new binding row has a writer case, so reliable persisted rebinding is
-  not claimed (`scr_startups`, cursor Step, UI Draw, `scr_mapcreations`, `scr_items`). Holding Highlight (default Left Shift/controller
-  right shoulder) while burning fuel caps the batch by inventory footprint: area 1–2 → 6 units, 3 → 4, 4 → 3, 5+ → 2, also limited by stack
-  size. Attempt AP is 1 + 0.4 per additional unit (1–3 AP), not a new success probability; the existing player-target torch-lighting path
-  exits before normal fuel-stack consumption. Crawl to Safety relaxes its distance requirement at attempt 64 and falls back to the original
-  position at attempt 128; it does not guarantee relocation. Its new 0.01 wellbeing initialization is not a hit-point count
-  (`obj_menu_Draw_64`). Explicit-instance nearest-free helpers and the controller `Pad/StrictMove` read fix change no world-generation
-  rules. Help arrays add two entries but retain 35 visible Codex categories; seven UI.ini files each add three keys, without wholesale
-  translation replacement. All retained art/audio is unchanged; the sole added, unreferenced `spr_soundtrack` graphic establishes no new
-  gameplay UI and is not map art. The audited binary SHA256 is `F8049A73E598EE0EEA3000D0D5858049D07CC48A0904C8C2E451D66100789488`. These are
-  source-confirmed facts, not gameplay reproductions. The accepted post-publication catalog refresh adds the verified Version 1.0.2.5 link
-  and re-verifies 560 public titles and unchanged image mappings on 8 December 2026.
+  not claimed for 1.0.2.5 or 1.0.2.6 (fixed in 1.0.2.7; `scr_startups`, cursor Step, UI Draw, `scr_mapcreations`, `scr_items`). Holding
+  Highlight (default Left Shift/controller right shoulder) while burning fuel caps the batch by inventory footprint: area 1–2 → 6 units, 3 →
+  4, 4 → 3, 5+ → 2, also limited by stack size. Attempt AP is 1 + 0.4 per additional unit (1–3 AP), not a new success probability; the
+  existing player-target torch-lighting path exits before normal fuel-stack consumption. Crawl to Safety relaxes its distance requirement at
+  attempt 64 and falls back to the original position at attempt 128; it does not guarantee relocation. Its new 0.01 wellbeing initialization
+  is not a hit-point count (`obj_menu_Draw_64`). Explicit-instance nearest-free helpers and the controller `Pad/StrictMove` read fix change
+  no world-generation rules. Help arrays add two entries but retain 35 visible Codex categories; seven UI.ini files each add three keys,
+  without wholesale translation replacement. All retained art/audio is unchanged; the sole added, unreferenced `spr_soundtrack` graphic
+  establishes no new gameplay UI and is not map art. The audited binary SHA256 is
+  `F8049A73E598EE0EEA3000D0D5858049D07CC48A0904C8C2E451D66100789488`. These are source-confirmed facts, not gameplay reproductions. The
+  accepted post-publication catalog refresh adds the verified Version 1.0.2.5 link and re-verifies 560 public titles and unchanged image
+  mappings on 8 December 2026.
 - **What 1.0.2.6 changes.** MirkMap recognizes the new save version and keeps 1.0.2.5's rules, including Gurb-Gurb's Lantern. The game fixes
   carried-weight accounting after burning several fuel units, without changing the batch caps or AP cost. It also fixes stacking, splitting,
   transferring and consuming items in Clay's Magus Hood's 3×3 magic pocket: the contents weigh nothing, while the hood's own base weight
@@ -942,8 +944,19 @@ one line to change.
   inventory through the container's Destroy event (`menu_close`, `obj_container`); this is a runtime menu fix, not a new saved field.
   `save_player` writes VERSION 1.0.2.6 with the same schema, retaining the optional menu, inventory-lock and rain-cooldown fields. Item,
   nature and being definitions, prices, merchant stock, recipes, loot, world generation, all 35 language files and artwork are unchanged.
-  The Drop-key rebinding caveat remains. The accepted post-publication catalog refresh adds the verified Version 1.0.2.6 link and
-  re-verifies 561 public titles and unchanged image mappings on 9 December 2026.
+  The Drop-key rebinding caveat remains in 1.0.2.6, then is fixed in 1.0.2.7. The accepted post-publication catalog refresh adds the
+  verified Version 1.0.2.6 link and re-verifies 561 public titles and unchanged image mappings on 9 December 2026.
+- **What 1.0.2.7 changes.** Turnip markers and inspection follow the selected version's harvest rules: in both five-stage looks, the base
+  yield is now 0, 0, 1, 1, 2 rather than 1, 1, 1, 2, 2. Stages 1 and 2 show no turnips yet, and stage 4 now gives one rather than two. Green
+  Fingers still requires a nonempty base harvest. The entire shared Creepy-Crawlies bonus block now requires one too, for plant loot cases
+  1067, 63, 1069, 1065, 1064, 1068 and 57; its conditional rolls are unchanged (`scr_items::loot_generate`). MirkMap shows base yields, not
+  skill-bonus rolls or a predicted wait for growth. Earlier saves keep their old yields unless Latest is selected. The game also restores
+  search/harvest selection beneath ordinary interactables while retaining the status -208 container exception and existing visibility, being
+  and AP checks (`obj_player` Step, `scr_smartones::player_interact`). Keyboard and controller Drop Item rebinding now reads and persists
+  the singular `DropItem` key (`scr_startups`), fixing the previous caveat without changing default D/controller Down or the drop action.
+  These interaction/input actions are not simulated by MirkMap. `save_player` writes VERSION 1.0.2.7 with the same schema; optional fields
+  and saved grids remain intact. Databases, merchant stock/prices, world generation, unrelated loot, all 35 language files and artwork are
+  unchanged. Wiki version links will follow accepted publication.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
@@ -952,11 +965,11 @@ one line to change.
 
 ## How the guesses work
 
-All rules below were read from the decompiled game (UndertaleModCli, public 1.0.2.6, binary SHA256
-`DD6AC64B264343932484CD2CACF8CEE6E2C3C9B2886DC021F0C15928FD45C257`, compared against 1.0.2.5, then 1.0.2.0, 1.0.1.8 and 1.0.1.5, then
-1.0.1.0 and 1.0.0.0, which was compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons against 0.9.5.6's, 0.9.5.5's, 0.9.5.3's,
-0.9.5.0's, 0.9.2.0's, 0.9.1.2's, 0.9.1.0's, 0.9.0.2's, 0.9.0.1's, 0.9.0.0's, 0.8.9.9's and 0.8.1.5's); the entry names are given so they can
-be re-checked after an update. Where 0.8.1.5's differ, [Game versions](#game-versions) says how.
+All rules below were read from the decompiled game (UndertaleModCli, public 1.0.2.7, binary SHA256
+`0CD7760BCB62167A5FA75C7DF7A670EA83C0452DD8214D7E7051032AF9B05DAB`, compared against 1.0.2.6, then 1.0.2.5, 1.0.2.0, 1.0.1.8 and 1.0.1.5,
+then 1.0.1.0 and 1.0.0.0, which was compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons against 0.9.5.6's, 0.9.5.5's,
+0.9.5.3's, 0.9.5.0's, 0.9.2.0's, 0.9.1.2's, 0.9.1.0's, 0.9.0.2's, 0.9.0.1's, 0.9.0.0's, 0.8.9.9's and 0.8.1.5's); the entry names are given
+so they can be re-checked after an update. Where 0.8.1.5's differ, [Game versions](#game-versions) says how.
 
 Historical save rules remain versioned; the release never regenerates a saved world.
 
@@ -1010,19 +1023,21 @@ Cypress and 2 for Trollgnarl, divided by the tool's `chopMod` (`gml_Object_datab
 (`gml_GlobalScript_scr_tiles_autotiling`) and `tile_to_enum` (`gml_GlobalScript_scr_tiles_finders`) read: 147 Calmia, 148 Vile Bulb, 150–159
 Turnip and 170–179 Watercress (two looks of five growth stages each), 160–164 Cranberry, the flowering lilypads 73–74 and 78–79, and bird
 nests, 146 full and 145 searched; ferns are 80–89. Harvesting rolls `loot_generate` (`gml_GlobalScript_scr_items`): Calmia Root 1–3, Vile
-Bulbs 1–2, one Turnip or two from stage 4, Cranberries `(n, 2n)` with n = 2, 3 or 4 from stage 3 (none before), Watercress
-`(n, round(1.5n))` with n = stage (rounded half to even), Plant Fiber `(n, 2n)` with n = the fern's stage, one or two Water Lilies at stages
-4 and 5, and from a nest 1–7 Feathers with a 40% chance of 1–3 Eggs. Ranges are `loot_amountchances(a, b)`, which since 0.8.9.9 picks one of
-`a…a`, `a…a+1`, …, `a…b` (`b` raised to `a` when smaller), so `a` to `b` with low counts likelier (before, `a` to `a+b−1`); Green Fingers
-adds one with a chance. Picking everything clears the tile; leaving some sets `LootData` 99 and saves the rest to `LOOT-x_y.save`
-(`gml_GlobalScript_scr_menu_related`). Emptying a nest turns it into 145 with `LootData` 4–12, days that count down each midnight and by the
-days you were away, after which it refills (`gml_Object_manager_area_Step_0`). New zones other than the Rift Mire get 8–32 Calmia, 5–13
-Turnips and 10–26 Cranberry plants spread into patches, by area type, and every new zone up to 320 fern patches of 8–64 steps each (64 in
-the Rift Mire, 196 in the Withered Mire) (`gml_Object_manager_area_Alarm_2`); on each return two Calmia sprout outdoors (again not in the
-Rift Mire), and one Vile Bulb in a cave, per day or part of a day you were away (`gml_Object_obj_screenfader_Step_0`). From 1.0.1.5, that
-revisit replenishment excludes area 13 (spider caves); earlier versions and other caves retain it. Inspection advice follows the selected
-rules and saved area type, without changing saved plants. Plants grow and spread with every turn's growth ticks (`nature_grow` in
-`gml_GlobalScript_scr_nature`).
+Bulbs 1–2, Turnips 0, 0, 1, 1, 2 across stages 1–5 since 1.0.2.7 (before, one or two from stage 4), Cranberries `(n, 2n)` with n = 2, 3 or 4
+from stage 3 (none before), Watercress `(n, round(1.5n))` with n = stage (rounded half to even), Plant Fiber `(n, 2n)` with n = the fern's
+stage, one or two Water Lilies at stages 4 and 5, and from a nest 1–7 Feathers with a 40% chance of 1–3 Eggs. Ranges are
+`loot_amountchances(a, b)`, which since 0.8.9.9 picks one of `a…a`, `a…a+1`, …, `a…b` (`b` raised to `a` when smaller), so `a` to `b` with
+low counts likelier (before, `a` to `a+b−1`); Green Fingers adds one with a chance only when the base harvest is nonempty. Since 1.0.2.7,
+the shared Creepy-Crawlies bonus-insect rolls also require a nonempty base harvest; their chances and conditional replacements are
+unchanged. These skill bonuses are not included in MirkMap's base amounts. Picking everything clears the tile; leaving some sets `LootData`
+99 and saves the rest to `LOOT-x_y.save` (`gml_GlobalScript_scr_menu_related`). Emptying a nest turns it into 145 with `LootData` 4–12, days
+that count down each midnight and by the days you were away, after which it refills (`gml_Object_manager_area_Step_0`). New zones other than
+the Rift Mire get 8–32 Calmia, 5–13 Turnips and 10–26 Cranberry plants spread into patches, by area type, and every new zone up to 320 fern
+patches of 8–64 steps each (64 in the Rift Mire, 196 in the Withered Mire) (`gml_Object_manager_area_Alarm_2`); on each return two Calmia
+sprout outdoors (again not in the Rift Mire), and one Vile Bulb in a cave, per day or part of a day you were away
+(`gml_Object_obj_screenfader_Step_0`). From 1.0.1.5, that revisit replenishment excludes area 13 (spider caves); earlier versions and other
+caves retain it. Inspection advice follows the selected rules and saved area type, without changing saved plants. Plants grow and spread
+with every turn's growth ticks (`nature_grow` in `gml_GlobalScript_scr_nature`).
 
 **Hit-point grids** (`src/health.ts`). `Player.save` and each being in `Beings.save` store `hpgrid` and `statusgrid` row by row. In
 `hpgrid`, −4 is no hit point, −1 burned (fire destroyed it; it cannot heal until treated), 0 lost, 1 healthy and 2–4 healthy under 1–3 armor

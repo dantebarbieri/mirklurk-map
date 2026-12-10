@@ -90,6 +90,35 @@ Deno.test("Vile Bulb inspection: only latest spider caves omit revisit replenish
   }
 });
 
+Deno.test("Turnip inspection: growth and nonempty bonus advice follow the selected rules without changing saved plants", () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, "document");
+  Object.defineProperty(globalThis, "document", {
+    configurable: true,
+    value: {
+      createElement: (tag: string) => new ElementStub(tag),
+      createElementNS: (_ns: string, tag: string) => new ElementStub(tag),
+    },
+  });
+  try {
+    const mark: Mark = { layer: "turnips", kind: "gather turnip", name: "Turnip", x: 8, y: 8, gather: gatherAt(150, "1.0.2.6")! };
+    const before = structuredClone(mark);
+    const render = (rules: GameVersion) => {
+      const panel = new ElementStub("section");
+      inspectMark(panel as unknown as HTMLElement, mark, { rules });
+      return panel.text();
+    };
+    assert(render("1.0.2.6").includes("From stage 4 a turnip gives two instead of one."));
+    const latest = render("1.0.2.7");
+    assert(latest.includes("No turnips at stages 1 and 2, one at stages 3 and 4, and two when full grown."));
+    assert(!latest.includes("From stage 4 a turnip gives two instead of one."));
+    assert(latest.includes("Green Fingers can add one more to a nonempty harvest."));
+    assertEquals(mark, before);
+  } finally {
+    if (original) Object.defineProperty(globalThis, "document", original);
+    else Reflect.deleteProperty(globalThis, "document");
+  }
+});
+
 Deno.test("sky panel: rain forecast follows saved or selected rules without changing saved weather", () => {
   const original = Object.getOwnPropertyDescriptor(globalThis, "document");
   Object.defineProperty(globalThis, "document", {

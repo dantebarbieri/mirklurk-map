@@ -29,7 +29,7 @@ export interface Gather {
   /** Growth stage, 0 (just sprouted) to 4 (full grown), for plants that grow through five tiles. */
   stage?: number;
   item: number;
-  /** Base amount [min, max]; null while a young Cranberry has no berries yet. */
+  /** Base amount [min, max]; null when this growth stage has no yield. */
   amount: [number, number] | null;
 }
 
@@ -49,9 +49,9 @@ export function gatherAt(tile: number, rules: GameVersion): Gather | null {
   if (tile === 147) return { kind: "calmia", item: 142, amount: amountRange(1, 3, rules) };
   if (tile === 148) return { kind: "bulb", item: 173, amount: amountRange(1, 2, rules) };
   if (tile >= 150 && tile < 160) {
-    // Two looks of five stages each; the last two stages give two turnips.
     const stage = (tile - 150) % 5;
-    return { kind: "turnip", stage, item: 221, amount: stage >= 3 ? [2, 2] : [1, 1] };
+    const amount = atLeast(rules, "1.0.2.7") ? (stage < 2 ? 0 : stage === 4 ? 2 : 1) : stage >= 3 ? 2 : 1;
+    return { kind: "turnip", stage, item: 221, amount: amount > 0 ? [amount, amount] : null };
   }
   if (tile >= 160 && tile < 165) {
     const stage = tile - 160, n = tile - 162 + 2;
@@ -98,7 +98,7 @@ export function gatherDetail(g: Gather, loot = 0): string {
     return `Feather x${amountText(g.amount)}, 40% chance of Egg x1–3`;
   }
   const stage = g.stage === undefined ? "" : ` (${STAGES[g.stage]})`;
-  if (!g.amount) return `no berries yet${stage}`;
+  if (!g.amount) return `${g.kind === "turnip" ? "no turnips yet" : "no berries yet"}${stage}`;
   return `${ITEM_NAMES[g.item] ?? `Item ${g.item}`} x${amountText(g.amount)}${stage}`;
 }
 
