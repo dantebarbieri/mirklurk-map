@@ -41,8 +41,8 @@ export const amountRange = (a: number, b: number, rules: GameVersion): [number, 
   atLeast(rules, "0.8.9.9") ? [a, Math.max(a, Math.floor(b))] : [a, a + Math.ceil(b) - 1];
 
 /**
- * The gatherable a Hinderance tile index holds, if any: tile_is_harvestable (gml_GlobalScript_scr_tiles_autotiling)
- * with the yields of loot_generate (gml_GlobalScript_scr_items) and bird nests (Hinderance 145 searched, 146 full).
+ * The plant or nest a saved Hinderance tile holds, with loot_generate's base yield (gml_GlobalScript_scr_items).
+ * This is not tile_is_harvestable: unripe plants stay visible, including 1.0.2.8's ordinarily nonharvestable turnip sprouts.
  * Ferns (80–89, Plant Fiber) are harvestable too but cover the ground everywhere, so they are shaded instead (`fernAt`).
  */
 export function gatherAt(tile: number, rules: GameVersion): Gather | null {
@@ -50,7 +50,13 @@ export function gatherAt(tile: number, rules: GameVersion): Gather | null {
   if (tile === 148) return { kind: "bulb", item: 173, amount: amountRange(1, 2, rules) };
   if (tile >= 150 && tile < 160) {
     const stage = (tile - 150) % 5;
-    const amount = atLeast(rules, "1.0.2.7") ? (stage < 2 ? 0 : stage === 4 ? 2 : 1) : stage >= 3 ? 2 : 1;
+    const amount = atLeast(rules, "1.0.2.8")
+      ? (stage === 0 ? 0 : stage >= 3 ? 2 : 1)
+      : atLeast(rules, "1.0.2.7")
+      ? (stage < 2 ? 0 : stage === 4 ? 2 : 1)
+      : stage >= 3
+      ? 2
+      : 1;
     return { kind: "turnip", stage, item: 221, amount: amount > 0 ? [amount, amount] : null };
   }
   if (tile >= 160 && tile < 165) {

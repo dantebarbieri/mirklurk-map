@@ -112,6 +112,10 @@ Deno.test("Turnip inspection: growth and nonempty bonus advice follow the select
     assert(latest.includes("No turnips at stages 1 and 2, one at stages 3 and 4, and two when full grown."));
     assert(!latest.includes("From stage 4 a turnip gives two instead of one."));
     assert(latest.includes("Green Fingers can add one more to a nonempty harvest."));
+    const next = render("1.0.2.8");
+    assert(next.includes("No turnips at stage 1, one at stages 2 and 3, and two at stages 4 and 5."));
+    assert(!next.includes("No turnips at stages 1 and 2"));
+    assert(next.includes("Green Fingers can add one more to a nonempty harvest."));
     assertEquals(mark, before);
   } finally {
     if (original) Object.defineProperty(globalThis, "document", original);

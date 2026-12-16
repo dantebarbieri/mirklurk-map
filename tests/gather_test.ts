@@ -88,9 +88,11 @@ Deno.test("gather: details name the yield, unripe and refilling states and lefto
   assertEquals(gatherDetail(gatherAt(74)!, 99), "harvested; what was left lies in its ground loot");
 });
 
-Deno.test("gather: 1.0.2.7 turnips need growth, preserving both looks and every earlier version's yields", () => {
+Deno.test("gather: 1.0.2.8 turnips yield earlier, preserving both looks and every historical version's yields", () => {
   for (const rules of VERSIONS) {
-    const yields: ([number, number] | null)[] = rules === "1.0.2.7"
+    const yields: ([number, number] | null)[] = rules === "1.0.2.8"
+      ? [null, [1, 1], [1, 1], [2, 2], [2, 2]]
+      : rules === "1.0.2.7"
       ? [null, null, [1, 1], [1, 1], [2, 2]]
       : [[1, 1], [1, 1], [1, 1], [2, 2], [2, 2]];
     for (const start of [150, 155]) {
@@ -108,8 +110,13 @@ Deno.test("gather: 1.0.2.7 turnips need growth, preserving both looks and every 
   assertEquals(gatherDetail(gatherAt(153, "1.0.2.7")!), "Turnip x1 (grown)");
   assertEquals(gatherDetail(gatherAt(159, "1.0.2.7")!), "Turnip x2 (full grown)");
   assertEquals(gatherDetail(gatherAt(150, "1.0.2.7")!, 99), "harvested; what was left lies in its ground loot");
+  assertEquals(gatherDetail(gatherAt(150, "1.0.2.8")!), "no turnips yet (sprouting)");
+  assertEquals(gatherDetail(gatherAt(156, "1.0.2.8")!), "Turnip x1 (young)");
+  assertEquals(gatherDetail(gatherAt(153, "1.0.2.8")!), "Turnip x2 (grown)");
+  assertEquals(gatherDetail(gatherAt(155, "1.0.2.8")!, 99), "harvested; what was left lies in its ground loot");
   for (const tile of [147, 148, 160, 162, 164, 170, 179, 73, 79, 145, 146]) {
     assertEquals(gatherAt(tile, "1.0.2.7"), gatherAt(tile, "1.0.2.6"), `unrelated tile ${tile}`);
+    assertEquals(gatherAt(tile, "1.0.2.8"), gatherAt(tile, "1.0.2.7"), `unrelated tile ${tile}`);
   }
 });
 
@@ -136,6 +143,35 @@ Deno.test("gather: 1.0.2.7 unripe turnip marks retain saved tiles and sort below
     null,
   ]);
   assertEquals(data, before);
+});
+
+Deno.test("gather: 1.0.2.8 keeps nonharvestable sprouts visible, with mirrored marks and saved leftovers intact", () => {
+  const data = new Uint32Array(TILES * TILES);
+  const loot = new Uint32Array(data.length);
+  for (let i = 0; i < 10; i++) data[i] = (150 + i) | 0x10000000;
+  loot[5] = 99;
+  const before = data.slice(), lootBefore = loot.slice();
+  const marks = gatherMarks({ w: TILES, h: TILES, data }, { w: TILES, h: TILES, data: loot }, "1.0.2.8");
+  assertEquals(marks.length, 10);
+  assertEquals(marks.filter((m) => m.kind === "gather turnip unripe").map((m) => m.x), [8, 88]);
+  assertEquals(marks[0].detail, "no turnips yet (sprouting)");
+  assertEquals(marks[1].detail, "Turnip x1 (young)");
+  assertEquals(marks[3].detail, "Turnip x2 (grown)");
+  assertEquals(marks[5].detail, "harvested; what was left lies in its ground loot");
+  assertEquals([...marks].sort(gatherOrder).map((m) => m.gather!.amount), [
+    [2, 2],
+    [2, 2],
+    [2, 2],
+    [2, 2],
+    [1, 1],
+    [1, 1],
+    [1, 1],
+    [1, 1],
+    null,
+    null,
+  ]);
+  assertEquals(data, before);
+  assertEquals(loot, lootBefore);
 });
 
 Deno.test("gather: one mark per tile at its centre, with mirrored tiles and LootData", () => {
