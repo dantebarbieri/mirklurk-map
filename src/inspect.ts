@@ -279,7 +279,9 @@ function gatherView(g: Gather, rules: GameVersion, areaType?: number): HTMLEleme
     ];
   }
   const growth: Partial<Record<GatherKind, string>> = {
-    turnip: atLeast(rules, "1.0.2.7")
+    turnip: atLeast(rules, "1.0.2.8")
+      ? "No turnips at stage 1, one at stages 2 and 3, and two at stages 4 and 5."
+      : atLeast(rules, "1.0.2.7")
       ? "No turnips at stages 1 and 2, one at stages 3 and 4, and two when full grown."
       : "From stage 4 a turnip gives two instead of one.",
     cranberry: `Berries come at stage 3: ${berries}, then ${more}, and ${most} when full grown.`,
