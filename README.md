@@ -968,7 +968,8 @@ one line to change.
   databases, merchants and world generation are unchanged. The game adds five packaged Turkish language files, a Turkish menu flag and six
   default-font glyphs; that does not translate MirkMap or establish complete Turkish coverage. The flag-frame swap is outside the bundled
   map art. Clay's English dialogue key 216 changes a pronoun, not quest logic or an item. `save_player` writes VERSION 1.0.2.8 with the same
-  schema; existing optional fields and saved grids remain intact. Wiki version links will follow accepted publication.
+  schema; existing optional fields and saved grids remain intact. The accepted post-publication catalog refresh adds the verified Version
+  1.0.2.8 link and re-verifies 563 public titles and unchanged image mappings on 16 December 2026.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
