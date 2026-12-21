@@ -67,6 +67,30 @@ import type { Interior } from "../src/world.ts";
 
 const E = -4;
 
+Deno.test("items: 1.0.5.0 additions use real footprints/stacks and reject old games and station301", () => {
+  for (const index of [298, 299, 300, 302, 303, 304, 305, 306, 307, 308, 309]) {
+    assert(addable(index));
+    const stack = index === 306 ? 20 : index === 308 ? 4 : index < 300 ? 1 : 3;
+    const created = newItem(index, stack, [0, 0], undefined, "1.0.5.0");
+    assertEquals([created.index, created.durability, created.amount, ITEMS[index].stack], [index, 1, stack, stack]);
+    assertEquals([ITEMS[index].w, ITEMS[index].h], [1, index === 308 ? 1 : index === 298 || index === 299 || index === 306 ? 3 : 2]);
+    const p = player(empty(4, 4));
+    assertEquals(addItems(p, index, stack + 1, "1.0.5.0"), { added: stack + 1, left: 0 });
+    assertEquals(carriedItems(p)[0].contents.map((c) => [c.index, c.amount]), [[index, stack], [index, 1]]);
+    assertThrows(() => newItem(index, 1, [0, 0], undefined, "1.0.2.8"), /has no/);
+  }
+  assert(!addable(301));
+  assertThrows(() => newItem(301, 1, [0, 0], undefined, "1.0.5.0"), /item|Item/);
+  const raw = { aeList: [32], darksightTime: 9.25, VERSION: "1.0.5.0", untouched: [3, { keep: true }] };
+  setConditions(raw, { boost: 40 });
+  assertEquals(raw.darksightTime, 9.25, "editing another condition preserves the new fractional timer");
+  assertEquals(raw.aeList, [32, 29]);
+  assertEquals(raw.untouched, [3, { keep: true }]);
+  const older: Rec = { aeList: [] };
+  setConditions(older, { boost: 20 });
+  assert(!("darksightTime" in older), "unrelated edits never add the new key to older records");
+});
+
 Deno.test("items: Flint Axe has the game's footprint and condition, gated to 1.0.1.8", () => {
   assertEquals(ITEMS[297], { w: 1, h: 3, stack: 1, type: 16, durability: 35 });
   const axe = newItem(297, 1, [0, 0], undefined, "1.0.1.8");

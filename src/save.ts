@@ -117,6 +117,8 @@ export interface PlayerSave {
   /** Turns left of being well fed (fedTime) and of a stamina boost (staminaBoostTime). */
   fedTime: number;
   staminaBoostTime: number;
+  /** Dark Vision's optional timer, introduced in 1.0.5.0. */
+  darksightTime?: number;
   /** Clothing wetness per body part, 0–1 (wetness). */
   wetness: number[];
   /** global.GAMEDIFF (myDiff): 3 is Hard, where beings aim one intelligence level better. */
@@ -202,6 +204,7 @@ export function parsePlayer(raw: unknown): PlayerSave {
     restedTime: num(p.restedTime),
     fedTime: num(p.fedTime),
     staminaBoostTime: num(p.staminaBoostTime),
+    darksightTime: num(p.darksightTime),
     wetness: Array.isArray(p.wetness) ? p.wetness.map((v) => num(v)) : [],
     difficulty: typeof p.myDiff === "number" && Number.isInteger(p.myDiff) ? p.myDiff : undefined,
     sky: parseSky(p),

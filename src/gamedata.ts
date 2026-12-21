@@ -377,6 +377,17 @@ export const ITEM_NAMES: Record<number, string> = {
   295: "Hand Sickle",
   296: "Sturdy Shortbow",
   297: "Flint Axe",
+  298: "Simple Cairn",
+  299: "Distinct Cairn",
+  300: "Ancient Energy",
+  302: "Flask of Ancient Flames",
+  303: "Time Bender's Brew",
+  304: "Ancient Antidote",
+  305: "Potion of Silt Blood",
+  306: "Poison Arrow IV",
+  307: "Sight of the Scaalmyr",
+  308: "Intact Bat Eye",
+  309: "Salve of Wonders",
 };
 
 /** [DamageClasses] in UI.ini: damage class names keyed by damageClass value. */

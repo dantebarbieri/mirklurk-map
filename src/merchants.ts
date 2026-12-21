@@ -1,4 +1,4 @@
-// What the traders sell and how trading works, audited through Mirklurk 1.0.2.8 with historical stock and price rules
+// What the traders sell and how trading works, audited through Mirklurk 1.0.5.0 with historical stock and price rules
 // (decompiled GML). References name the source entry.
 
 import { type Coins, coinsView, priceCoins } from "./coins.ts";
@@ -40,6 +40,7 @@ const ADDED_IN_0899: Readonly<Record<number, readonly number[] | "all">> = {
 /** A trader's stock under `rules`, in menu_add's order; empty for a being that does not trade then. */
 export function stockOf(being: number, rules: GameVersion): readonly number[] {
   const stock = STOCK[being] ?? [];
+  if (being === Trader.Ihar && atLeast(rules, "1.0.5.0")) return [...stock, 282];
   if (being === Trader.Gurb && atLeast(rules, "1.0.2.5")) return [...stock, 110];
   if (atLeast(rules, "0.8.9.9")) return stock;
   const added = ADDED_IN_0899[being];
@@ -110,6 +111,7 @@ const WARE_DATA: Readonly<Record<number, readonly [price: number, w: number, h: 
   273: [8, 2, 2, 16], // Orb of Wind
   274: [25, 2, 2, 16], // Orb of Storm
   275: [15, 3, 3, 22], // Storage Chest
+  282: [4, 2, 2, 15], // Steel Buckler
 };
 
 /** What each ware costs in the latest game, in silver (1 gold = 10 silver = 1000 copper). */
