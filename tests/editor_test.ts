@@ -72,8 +72,11 @@ Deno.test("items: 1.0.5.0 additions use real footprints/stacks and reject old ga
     assert(addable(index));
     const stack = index === 306 ? 20 : index === 308 ? 4 : index < 300 ? 1 : 3;
     const created = newItem(index, stack, [0, 0], undefined, "1.0.5.0");
-    assertEquals([created.index, created.durability, created.amount], [index, 1, stack]);
+    assertEquals([created.index, created.durability, created.amount, ITEMS[index].stack], [index, 1, stack, stack]);
     assertEquals([ITEMS[index].w, ITEMS[index].h], [1, index === 308 ? 1 : index === 298 || index === 299 || index === 306 ? 3 : 2]);
+    const p = player(empty(4, 4));
+    assertEquals(addItems(p, index, stack + 1, "1.0.5.0"), { added: stack + 1, left: 0 });
+    assertEquals(carriedItems(p)[0].contents.map((c) => [c.index, c.amount]), [[index, stack], [index, 1]]);
     assertThrows(() => newItem(index, 1, [0, 0], undefined, "1.0.2.8"), /has no/);
   }
   assert(!addable(301));
