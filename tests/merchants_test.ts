@@ -24,6 +24,25 @@ const TRADERS = [8, 12, 19, 20, 26, 33, 34, 36];
 /** Items 0.8.9.9 added: the wiki catalog bundled before the update has no pages or pictures for them yet. */
 const FIRST_NEW_ITEM = 258;
 
+Deno.test("merchants: 1.0.5.0 adds only Steel Buckler to Ihar at the shared four-silver price", () => {
+  const before = structuredClone(STOCK);
+  for (const rules of VERSIONS) {
+    const stock = stockOf(Trader.Ihar, rules);
+    const expected = [...STOCK[Trader.Ihar], ...(atLeast(rules, "1.0.5.0") ? [282] : [])];
+    assertEquals(stock, expected, rules);
+    const ware = waresOfIn(Trader.Ihar, rules).find((w) => w.index === 282);
+    assertEquals(
+      ware,
+      atLeast(rules, "1.0.5.0") ? { index: 282, name: "Steel Buckler", price: 4, coins: { gold: 0, silver: 4, copper: 0 } } : undefined,
+    );
+    assertEquals(waresIn(Trader.Ihar, rules).filter((i) => i !== 282), WARES[Trader.Ihar]);
+    for (const being of TRADERS.filter((b) => b !== Trader.Ihar)) {
+      assertEquals(stockOf(being, rules), stockOf(being, atLeast(rules, "1.0.5.0") ? "1.0.2.8" : rules));
+    }
+  }
+  assertEquals(STOCK, before);
+});
+
 Deno.test("merchants: exactly the eight traders sell, each with stock and a note on when they trade", () => {
   assertEquals(TRADERS.map((b) => BEING_NAMES[b]), [
     "Magus Clay",

@@ -1,5 +1,5 @@
 // The player's saved condition and belongings: hit points, wellbeing and the four stats behind it, conditions, coins and
-// inventory, and the journal (journal.ts). Wellbeing math is audited through Mirklurk 1.0.2.8: player_get_stat_changes and
+// inventory, and the journal (journal.ts). Wellbeing math is audited through Mirklurk 1.0.5.0: player_get_stat_changes and
 // player_get_combined_wellbeing in gml_GlobalScript_scr_basic_useful, with the thresholds set in gml_Room_rm_int_Create, as the
 // circle bar in gml_Object_UI_Draw_64 reports them.
 
@@ -144,6 +144,7 @@ export const Ae = {
   VeryOverburdened: 25,
   ExtremelyOverburdened: 26,
   StaminaBoost: 29,
+  DarkVision: 32,
 } as const;
 const ROMAN = ["I", "II", "III"];
 
@@ -227,6 +228,7 @@ export const CONDITIONS: Readonly<Record<number, ConditionInfo>> = {
   29: { label: "Stamina boost", tone: "good", effect: "+12% stamina each turn" },
   30: { label: "Wellbeing dangerously low", tone: "bad", effect: "and still falling" },
   31: { label: "Great shelter", tone: "good", effect: "95% cover from rain; cools you when warm" },
+  32: { label: "Dark Vision", tone: "good", effect: "at least 4.5 tiles of view radius in darkness; brighter light can reach farther" },
 };
 
 export interface Condition extends ConditionInfo {
@@ -236,7 +238,7 @@ export interface Condition extends ConditionInfo {
 }
 
 /** The saved timers, in Player.save's keys; each player_endturn counts them down by one and drops the condition at 0. */
-export type TimerKey = "sickTime" | "warmthTime" | "fedTime" | "restedTime" | "staminaBoostTime";
+export type TimerKey = "sickTime" | "warmthTime" | "fedTime" | "restedTime" | "staminaBoostTime" | "darksightTime";
 
 /** Which timer each lasting condition runs on (the numbers on its icon, gml_Object_UI_Draw_64); sickness I–III share one. */
 export const TIMERS: Readonly<Record<number, TimerKey>> = {
@@ -247,13 +249,14 @@ export const TIMERS: Readonly<Record<number, TimerKey>> = {
   [Ae.WellFed]: "fedTime",
   [Ae.WellRested]: "restedTime",
   [Ae.StaminaBoost]: "staminaBoostTime",
+  [Ae.DarkVision]: "darksightTime",
 };
 
 /** The saved aeList as conditions, in the order they were gained. */
 export function conditionsOf(p: Pick<PlayerSave, "effects" | TimerKey>): Condition[] {
   return [...new Set(p.effects)].map((index) => {
     const info: ConditionInfo = CONDITIONS[index] ?? { label: `Condition ${index}`, tone: "info" };
-    const t = TIMERS[index] ? p[TIMERS[index]] : 0;
+    const t = TIMERS[index] ? p[TIMERS[index]] ?? 0 : 0;
     return { index, ...info, ...(t > 0 ? { turns: Math.ceil(t) } : {}) };
   });
 }

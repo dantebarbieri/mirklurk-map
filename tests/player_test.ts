@@ -41,6 +41,19 @@ const player = (over: Partial<Wellbeing> = {}): Wellbeing => ({
   ...over,
 });
 
+Deno.test("1.0.5.0 Dark Vision reads its optional saved timer without inventing an effect or changing old saves", () => {
+  const base = { worldGrid: Array.from({ length: 5 }, () => [1, 1, 1, 1, 1]), VERSION: "1.0.5.0" };
+  const raw = [{ ...base, aeList: [32], darksightTime: 8.25, untouched: { keep: true } }];
+  const before = structuredClone(raw);
+  const active = parsePlayer(raw);
+  assertEquals(conditionsOf(active).map((c) => [c.label, c.turns]), [["Dark Vision", 9]]);
+  assertEquals(conditionsOf(active)[0].effect, "at least 4.5 tiles of view radius in darkness; brighter light can reach farther");
+  assertEquals(conditionsOf(parsePlayer([{ ...base, aeList: [], darksightTime: 30 }])), [], "aeList stays authoritative");
+  const older = parsePlayer([{ ...base, VERSION: "1.0.2.8", aeList: [29], staminaBoostTime: 40 }]);
+  assertEquals(conditionsOf(older).map((c) => [c.label, c.turns]), [["Stamina boost", 40]]);
+  assertEquals(raw, before, "optional loading never mutates the record");
+});
+
 Deno.test("player: each stat's wellbeing change follows the game's thresholds and 0.1% rounding", () => {
   assertEquals(statChange("satiation", 0.5), 0.005);
   assertEquals(statChange("satiation", 0.49), 0);

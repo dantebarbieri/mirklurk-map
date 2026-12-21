@@ -320,8 +320,14 @@ function stationMark(s: Placed): Mark {
     const base = s.index === RAFT_BASE;
     return { layer: "rafts", kind: base ? "raft base" : "raft", x: s.x, y: s.y, name: base ? "Raft Base" : "Raft", item: s.index };
   }
-  const name = ITEM_NAMES[s.index] ?? "Workstation";
-  return { layer: "camp", kind: "camp", x: s.x, y: s.y, name, item: ITEM_NAMES[s.index] ? s.index : undefined };
+  const brewery = s.index === 301;
+  const name = brewery ? "Ancient Brewery" : ITEM_NAMES[s.index] ?? "Workstation";
+  const detail = brewery
+    ? "Eight recipes while active; saved in a ruin or ruin cellar, not a portable item"
+    : s.index === 298 || s.index === 299
+    ? "Saved station; the game's local-map marker depends on placement and an existing map"
+    : undefined;
+  return { layer: "camp", kind: "camp", x: s.x, y: s.y, name, detail, item: !brewery && ITEM_NAMES[s.index] ? s.index : undefined };
 }
 
 /**

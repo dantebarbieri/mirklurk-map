@@ -6,6 +6,28 @@ import { CREATURE_ICONS } from "../src/mapview.ts";
 import { BEING_NAMES } from "../src/gamedata.ts";
 import { NPC_MARKERS, SolidId } from "../src/rules.ts";
 
+Deno.test("1.0.5.0 saved cairns and Ancient Brewery are markers, not generated loot or portable station301", () => {
+  const stations = [298, 299, 301].map((index, i) => ({
+    index,
+    x: 104 + i * 16,
+    y: 120,
+    sprite: "spr_placed_16x16_taller",
+    pic: 15 + i,
+    status: -207,
+    xscale: -1,
+  }));
+  const before = structuredClone(stations);
+  const marks = detailMarks({ stations, beings: [], containers: [], decorations: [], interactables: [] });
+  assertEquals(marks.map((m) => [m.layer, m.name, m.item, m.x, m.y]), [
+    ["camp", "Simple Cairn", 298, 104, 120],
+    ["camp", "Distinct Cairn", 299, 120, 120],
+    ["camp", "Ancient Brewery", undefined, 136, 120],
+  ]);
+  assert(marks[0].detail?.includes("Saved station"));
+  assert(marks[2].detail?.includes("Eight recipes"));
+  assertEquals(stations, before, "rendering never synthesizes or repairs saved stations/maps");
+});
+
 Deno.test("rift poison radius follows its sprite", () => {
   assertEquals(riftRadius("spr_rift_32x32"), 192);
   assertEquals(riftRadius("spr_rift_16x16"), 60);

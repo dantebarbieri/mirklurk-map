@@ -1,4 +1,4 @@
-// Save editor: changes to a character's Player.save record, written the way the game itself leaves them (Mirklurk 1.0.2.8,
+// Save editor: changes to a character's Player.save record, written the way the game itself leaves them (Mirklurk 1.0.5.0,
 // gml_GlobalScript_scr_saveload's save_player/load_player). Every function edits the raw parsed record in place and keeps every key
 // it does not own, because load_player reads almost all of them without checking that they exist.
 
@@ -209,7 +209,7 @@ export type Timed = "warm" | "fed" | "rested" | "boost";
  * The lasting conditions other than sickness: their aeList entry, timer and most turns. The game caps warm to the core, well fed and
  * well rested at 35 (global.COREMAX, FEDMAX and RESTEDMAX in gml_Room_rm_int_Create), but a hot drink leaves warm to the core at 36.
  */
-export const TIMED: Readonly<Record<Timed, { ae: number; key: TimerKey; max: number }>> = {
+export const TIMED: Readonly<Record<Timed, { ae: number; key: Exclude<TimerKey, "darksightTime">; max: number }>> = {
   warm: { ae: Ae.WarmToTheCore, key: "warmthTime", max: 36 },
   fed: { ae: Ae.WellFed, key: "fedTime", max: 35 },
   rested: { ae: Ae.WellRested, key: "restedTime", max: 35 },

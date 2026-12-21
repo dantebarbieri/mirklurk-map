@@ -1,6 +1,6 @@
 # MirkMap · Mirklurk World Viewer
 
-**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.2.8**, retaining earlier save support from 0.8.1.5 onward, published at
+**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.5.0**, retaining earlier save support from 0.8.1.5 onward, published at
 **https://map.mirklurk.danteb.com**. Open a character's save folder and it shows:
 
 - the 5×5 world with every zone under its in-game name (`UI.ini [LocTitles]`) and coordinate (`A,1`–`E,5`), each explored zone drawn with
@@ -15,7 +15,7 @@
   explored entrance to see the inside, or a creature, NPC or your own marker to see hit points, attacks, a merchant's wares or your
   wellbeing, inventory and journal.
 
-It follows **Latest**, Mirklurk 1.0.2.8, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
+It follows **Latest**, Mirklurk 1.0.5.0, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
 Survivors and Grand Mother's hut) and its side quest, the Mirkfangs and The Terror, Grand Mother's magic wares, the hidden Magus realm a
 Magus' Shard opens and Magus Clay's end in it, the Storage Chest, and placeables you can flip as you place them. 0.9.1.0 added large flint
 and the Flint Dagger made from it. Each save names the version that wrote it, and MirkMap and the save editor follow it, so a 0.8.1.5 save
@@ -477,7 +477,8 @@ writes it (decompiled entries in brackets):
   to 35 turns (`global.COREMAX`, `FEDMAX`, `RESTEDMAX`; 36 for warm to the core, as a hot drink leaves it); sickness and stamina boosts add
   up without a cap, so the editor stops at 999. Only the ones you change are written. Tiredness, overburdening, wading, shelter and the
   other conditions are left out: the game sets them again every step from your stats, load and surroundings. **Wet clothes** says what is
-  wet, with the same **Dry all** as under Items.
+  wet, with the same **Dry all** as under Items. **Dark Vision**, added in 1.0.5.0, is shown read-only with its saved `darksightTime`
+  rounded up, like the game's icon. Other condition edits preserve that timer and its effect without adding the key to older records.
 - **Wellbeing, satiation, focus, stamina and temperature**: each set by dragging its bar in the preview, 0 to 100%, along with the target it
   eases towards. The game recomputes wellbeing from its 25×25 wellbeing grid every second (`obj_player` Step_0), so every cell of that grid
   is set as well.
@@ -600,14 +601,15 @@ Restoring a backup undoes edits, not the mark. On a computer that never saved ed
 
 ## Game versions
 
-**Latest is public Mirklurk 1.0.2.8**, Steam build 27311110. Its UTC release date is unknown: no Steam news announcement naming 1.0.2.8 was
-found; installation and discovery timestamps are not release dates. It follows 1.0.2.7 (build 27287517), announced on 10 December 2026 at
-12:35:11 UTC, which follows 1.0.2.6 (build 27254498, announced on 9 December 2026 at 09:17:53 UTC), which follows 1.0.2.5 (build 27226369,
-announced on 8 December 2026 at 08:59:23 UTC), which follows 1.0.2.0 (build 27110335, announced on 3 December 2026 at 08:52:59 UTC), which
-follows 1.0.1.8 (build 27081425, announced on 2 December 2026 at 08:07:33 UTC), which follows 1.0.1.5 (build 26967583), announced on 27
-November 2026 at 08:15:26 UTC, and 1.0.1.0 (build 26946940), announced on 26 November 2026 at 11:50:32 UTC. That follows public 1.0.0.0
-(build 26915460), announced as **Patch 1.0 - Leaving Early Access!** on 25 November 2026 at 08:02:15 UTC. That announcement names 1.0; its
-installed build and save writer name 1.0.0.0. There is no active Beta channel.
+**Latest is public Mirklurk 1.0.5.0**, Steam build 27564846, announced on 21 December 2026 at 08:06:14 UTC (Steam news 1852363463746759). It
+follows 1.0.2.8 (build 27311110), whose UTC release date remains unknown: no Steam news announcement naming it was found; installation and
+discovery timestamps are not release dates. That follows 1.0.2.7 (build 27287517), announced on 10 December 2026 at 12:35:11 UTC, which
+follows 1.0.2.6 (build 27254498, announced on 9 December 2026 at 09:17:53 UTC), which follows 1.0.2.5 (build 27226369, announced on 8
+December 2026 at 08:59:23 UTC), which follows 1.0.2.0 (build 27110335, announced on 3 December 2026 at 08:52:59 UTC), which follows 1.0.1.8
+(build 27081425, announced on 2 December 2026 at 08:07:33 UTC), which follows 1.0.1.5 (build 26967583), announced on 27 November 2026 at
+08:15:26 UTC, and 1.0.1.0 (build 26946940), announced on 26 November 2026 at 11:50:32 UTC. That follows public 1.0.0.0 (build 26915460),
+announced as **Patch 1.0 - Leaving Early Access!** on 25 November 2026 at 08:02:15 UTC. That announcement names 1.0; its installed build and
+save writer name 1.0.0.0. There is no active Beta channel.
 
 The previous public release was Mirklurk 0.9.6.5 (Steam build 26778843), named in the patch announcement of 19 November 2026 UTC. The
 cumulative comparison against 0.9.5.6 adds three defined items, two creatures, changed Geomancer stats and latent spider-cave content;
@@ -628,13 +630,13 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
 one line to change.
 
 - **Which rules apply.** A save names the version that wrote it (`VERSION` in `Player.save`, from `save_player`). MirkMap uses the newest
-  rules it has that are no newer than that, so a later build gets 1.0.2.8's and an older one 0.8.1.5's; a save that names no version gets
+  rules it has that are no newer than that, so a later build gets 1.0.5.0's and an older one 0.8.1.5's; a save that names no version gets
   Latest's. For an older save whose version's rules differ from Latest's, a version switch, beside Realistic and in the save editor under
   the character's name, offers the save's own version and **Latest**: pick Latest to see the world as it will be once the current game loads
-  and saves it. A 1.0.2.8 save, or one that names no version, shows no switch; all earlier saves, including 1.0.2.7, retain their own
-  harvest rules and offer **Latest**. Older 0.9.5.x saves get a switch, although those older versions still share their own modeled rules.
-  The pick lasts for that character while the page is open, through live reloads; another character follows its own save, and picking the
-  save's own version follows the save again.
+  and saves it. A 1.0.5.0 save, or one that names no version, shows no switch; all earlier saves, including 1.0.2.8, retain their own item,
+  trader and harvest rules and offer **Latest**. Older 0.9.5.x saves get a switch, although those older versions still share their own
+  modeled rules. The pick lasts for that character while the page is open, through live reloads; another character follows its own save, and
+  picking the save's own version follows the save again.
 - **What 0.8.1.5's rules change.** Harvests give `a` to `a+b−1` (`loot_amountchances`), so Cranberries 2–5, 3–8 and 4–11, Watercress up to
   5–12 and Plant Fiber up to 5–14. There is no Survivors' camp, so no guess where it will be (a camp the save already holds still shows).
   Blunt blows stun 12% of the time. Clay and Viend sell no Storage Chest, Viend no Steel Hand Axe, and Wilda and Grand Mother do not trade.
@@ -970,6 +972,33 @@ one line to change.
   map art. Clay's English dialogue key 216 changes a pronoun, not quest logic or an item. `save_player` writes VERSION 1.0.2.8 with the same
   schema; existing optional fields and saved grids remain intact. The accepted post-publication catalog refresh adds the verified Version
   1.0.2.8 link and re-verifies 563 public titles and unchanged image mappings on 16 December 2026.
+- **What 1.0.5.0 changes.** Latest adds the eleven carried items 298–300 and 302–309 with their actual footprints, stack limits and
+  condition defaults; older rules keep them out of the editor. They are Simple Cairn, Distinct Cairn, Ancient Energy, Flask of Ancient
+  Flames, Time Bender's Brew, Ancient Antidote, Potion of Silt Blood, Poison Arrow IV, Sight of the Scaalmyr, Intact Bat Eye and Salve of
+  Wonders. Saved cairns and station 301 **Ancient Brewery** are named on the Camp layer, and Realistic mode uses the extended placed-sprite
+  strip. Station 301 has no itemDB entry and is never offered as a portable item. Ihar now offers Steel Buckler, at the existing shared
+  four-silver purchase price; other traders and earlier versions keep their stock (`scr_menu_related::menu_add`). Player inspection
+  recognizes **Dark Vision**, effect 32, and the optional `darksightTime` added by `save_player`/guarded `load_player`. Turns round up; the
+  game subtracts at most one at turn end and removes the effect at zero. Its view-radius floor in darkness is 72 pixels (4.5 tiles), not a
+  replacement for brighter light or every visibility rule (`scr_basic_useful::player_get_viewradius`). Other edits preserve the timer and
+  unknown fields and do not synthesize it in older saves. **Generation is not unchanged:** only newly generated ruin/ruin-cellar areas 20/21
+  can roll a brewery, with probability 0.375 in the branch where the active stage-8 quest is not being handled. That new roll, position
+  retries and subsequent encounter rolls change RNG consumption; an active stage-8 quest takes the other branch. Saved areas are not
+  retrofitted. A lit brewery offers eight recipes. MirkMap renders saved interiors/stations and landmark distributions; it does not generate
+  dungeons or claim old/new seed-output parity (`scr_mapcreations::dungeonlike_areas`). Cairns update an already-existing local-map sprite
+  on placement: Simple Cairn requires height at least 0.425, Distinct Cairn has no elevation test. MirkMap shows saved cairns/maps without
+  inventing placement, dismantling or marker rebuilding (`scr_smartones::area_map_add_special/area_map_remove_special`). Unmodeled gameplay
+  changes include the new recipes/consumable effects, Mirkfang and Giant Mirkfang eye drops (0/1/2 with probabilities 11/18, 5/18, 1/9, not
+  uniform), and treasure candidates 0–309 instead of 0–297. Undefined 301, `NONLOOTABLE` and loot-type filters still apply: this does not
+  put all new potions into treasure. Startup processing keeps Flask of Fire's weight at 0.35 instead of the previous derived 0.17; seed IDs
+  227–234 remain exempt from ingredient-derived weights/prices. MirkMap neither rolls loot nor computes crafting weights or inventory carry
+  weight (`scr_items`, `databank_Alarm_1`, `obj_being_Alarm_0`). Ancient Energy adds 40 stamina-boost turns; Time Bender's Brew gains up to
+  8 AP under the existing cap and costs 12% wellbeing; the new remedies remove poison, bleeding or burned hit points respectively, not every
+  wound. These are not simulated by adding an item in the editor. Controller inventory snapping, the gamepad search prompt, bleed sounds,
+  interior load/path recovery and minimized-window camera recovery are game-only changes; matching recovery code is not an in-game
+  reproduction. The announced quick-key persistence fix has no new matching code delta against 1.0.2.8. Turkish Bestiary coverage and new
+  localized item/effect labels do not translate MirkMap. Item names/metadata and map art are regenerated from this build; the Campfire
+  inventory icon belongs to the separate wiki-art refresh.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
@@ -978,11 +1007,11 @@ one line to change.
 
 ## How the guesses work
 
-All rules below were read from the decompiled game (UndertaleModCli, public 1.0.2.8, binary SHA256
-`22C5F6FB661F9562B02EF569F9B97FAD820F11A418567676EE3D9601BEA5730A`, compared against 1.0.2.7, then 1.0.2.6, 1.0.2.5, 1.0.2.0, 1.0.1.8 and
-1.0.1.5, then 1.0.1.0 and 1.0.0.0, which was compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons against 0.9.5.6's,
-0.9.5.5's, 0.9.5.3's, 0.9.5.0's, 0.9.2.0's, 0.9.1.2's, 0.9.1.0's, 0.9.0.2's, 0.9.0.1's, 0.9.0.0's, 0.8.9.9's and 0.8.1.5's); the entry names
-are given so they can be re-checked after an update. Where 0.8.1.5's differ, [Game versions](#game-versions) says how.
+All rules below were read from the decompiled game (UndertaleModCli, public 1.0.5.0, binary SHA256
+`10919D81031BC28008551A4591D87735846FB09868E76EA5ACCA03FEBB1694C5`, compared against 1.0.2.8, then 1.0.2.7, 1.0.2.6, 1.0.2.5, 1.0.2.0,
+1.0.1.8 and 1.0.1.5, then 1.0.1.0 and 1.0.0.0, which was compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons against
+0.9.5.6's, 0.9.5.5's, 0.9.5.3's, 0.9.5.0's, 0.9.2.0's, 0.9.1.2's, 0.9.1.0's, 0.9.0.2's, 0.9.0.1's, 0.9.0.0's, 0.8.9.9's and 0.8.1.5's); the
+entry names are given so they can be re-checked after an update. Where 0.8.1.5's differ, [Game versions](#game-versions) says how.
 
 Historical save rules remain versioned; the release never regenerates a saved world.
 

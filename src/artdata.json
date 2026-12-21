@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2.8",
+  "version": "1.0.5.0",
   "tilesets": {
     "ts_ash": {
       "file": "assets/game/ts_ash.b1df1b9111.png",
@@ -1944,12 +1944,12 @@
       "frames": 1
     },
     "spr_placed_16x16_taller": {
-      "file": "assets/game/spr_placed_16x16_taller.e2388fc15d.png",
+      "file": "assets/game/spr_placed_16x16_taller.1d4ef42649.png",
       "w": 16,
       "h": 24,
       "ox": 8,
       "oy": 16,
-      "frames": 15
+      "frames": 19
     },
     "spr_placed_16x16_wider": {
       "file": "assets/game/spr_placed_16x16_wider.527632d104.png",

@@ -38,10 +38,11 @@ const LANTERN: GameVersion = "1.0.2.5";
 const WEIGHT: GameVersion = "1.0.2.6";
 const HARVEST: GameVersion = "1.0.2.7";
 const EARLIER_YIELD: GameVersion = "1.0.2.8";
+const BREWERY: GameVersion = "1.0.5.0";
 /** The branches before 0.9.0.0's release: 0.8.1.5 as Latest and the 0.8.9.9 beta. */
 const BEFORE = { latest: OLD, beta: BETA };
 
-Deno.test("version: public 1.0.2.8 has distinct harvest rules, preserving historical aliases and entity availability", () => {
+Deno.test("version: public 1.0.5.0 has distinct item and merchant rules, preserving historical harvest rules and aliases", () => {
   assertEquals(VERSIONS, [
     "0.8.1.5",
     "0.8.9.9",
@@ -66,8 +67,9 @@ Deno.test("version: public 1.0.2.8 has distinct harvest rules, preserving histor
     "1.0.2.6",
     "1.0.2.7",
     "1.0.2.8",
+    "1.0.5.0",
   ]);
-  assertEquals(CHANNELS, { latest: EARLIER_YIELD });
+  assertEquals(CHANNELS, { latest: BREWERY });
   assertEquals(CHANNEL_LABELS, { latest: "Latest", beta: "Beta" });
   assertEquals([
     channelOf(OLD),
@@ -97,7 +99,7 @@ Deno.test("version: public 1.0.2.8 has distinct harvest rules, preserving histor
     "0.9.6.5",
   ]);
   assertEquals(CHANNELS_TOOLTIP.split("\n"), [
-    "Latest: Mirklurk 1.0.2.8, the game's Steam release",
+    "Latest: Mirklurk 1.0.5.0, the game's Steam release",
   ]);
   assertEquals([channelOf(TERRAIN), versionLabel(TERRAIN)], [undefined, "0.9.5.5"]);
   assert(sameRules(TERRAIN, LANGUAGE) && !sameRules(NEW, TERRAIN));
@@ -109,7 +111,7 @@ Deno.test("version: public 1.0.2.8 has distinct harvest rules, preserving histor
   assertEquals(channelOf(BLOCK), undefined);
   assert(!sameRules(NEW, BLOCK) && atLeast(NEW, BLOCK));
   // The generated data (items, beings, art) is read from the newest version.
-  assertEquals(NEWEST, EARLIER_YIELD);
+  assertEquals(NEWEST, BREWERY);
   assertEquals([channelOf(TESTER), versionLabel(TESTER)], [undefined, "0.9.9.7"]);
   assertEquals([channelOf(RELEASE), versionLabel(RELEASE)], [undefined, "1.0.0.0"]);
   assertEquals([channelOf(PUBLIC), versionLabel(PUBLIC)], [undefined, "1.0.1.0"]);
@@ -119,7 +121,11 @@ Deno.test("version: public 1.0.2.8 has distinct harvest rules, preserving histor
   assertEquals([channelOf(LANTERN), versionLabel(LANTERN)], [undefined, "1.0.2.5"]);
   assertEquals([channelOf(WEIGHT), versionLabel(WEIGHT)], [undefined, "1.0.2.6"]);
   assertEquals([channelOf(HARVEST), versionLabel(HARVEST)], [undefined, "1.0.2.7"]);
-  assertEquals([channelOf(EARLIER_YIELD), versionLabel(EARLIER_YIELD)], ["latest", "Latest (1.0.2.8)"]);
+  assertEquals([channelOf(BREWERY), versionLabel(BREWERY)], ["latest", "Latest (1.0.5.0)"]);
+  assertEquals([channelOf(EARLIER_YIELD), versionLabel(EARLIER_YIELD)], [undefined, "1.0.2.8"]);
+  for (const earlier of VERSIONS.filter((v) => v !== BREWERY)) {
+    assert(!sameRules(BREWERY, earlier), `items/merchant stock differ from ${earlier}`);
+  }
   for (const earlier of VERSIONS.filter((v) => v !== EARLIER_YIELD)) {
     assert(!sameRules(EARLIER_YIELD, earlier) && !sameRules(earlier, EARLIER_YIELD), `turnip yields differ from ${earlier}`);
   }
@@ -194,6 +200,9 @@ Deno.test("version: a save's VERSION picks the newest rules no newer than it", (
     ["1.0.2.7", HARVEST],
     ["1.0.2.8", EARLIER_YIELD],
     ["1.0.2.9", EARLIER_YIELD],
+    ["1.0.4.9", EARLIER_YIELD],
+    ["1.0.5.0", BREWERY],
+    ["1.0.5", BREWERY],
     ["0.8.5", OLD],
     ["0.8.9.8", OLD],
     ["0.8.9.10", BETA],
@@ -212,7 +221,7 @@ Deno.test("version: a save's VERSION picks the newest rules no newer than it", (
     ["0.9.5.7", LANGUAGE],
     ["0.9.6.0", LANGUAGE],
     ["0.9.6.6", NEW],
-    ["9.0.0.0", EARLIER_YIELD],
+    ["9.0.0.0", BREWERY],
     // Older than any rules MirkMap has: the oldest.
     ["0.7.2.1", OLD],
     ["", undefined],
@@ -241,7 +250,7 @@ Deno.test("version: 0.8.1.5's game has no items from 258 or beings from 36; 0.8.
     const flint = i === 276 || i === 277;
     const shell = i >= 278;
     assertEquals(hasItem(NEW, i), i < 280 || (i >= 284 && i <= 286), `${ITEM_NAMES[i]} in Latest`);
-    assertEquals(hasItem(TESTER, i), i !== 297, `${ITEM_NAMES[i]} in historical tester`);
+    assertEquals(hasItem(TESTER, i), i < 297, `${ITEM_NAMES[i]} in historical tester`);
     assertEquals(hasItem(FLINT, i), !shell);
     for (const v of [PATCH, FIX, REL, BETA]) assertEquals(hasItem(v, i), !flint && !shell, `${i} ${ITEM_NAMES[i]} in ${v}`);
     assertEquals(hasItem(OLD, i), i < 258, `${i} ${ITEM_NAMES[i]}`);
@@ -268,6 +277,20 @@ Deno.test("version: 0.8.1.5's game has no items from 258 or beings from 36; 0.8.
   assertEquals(offered(PUBLIC), offered(RELEASE));
   assertEquals(offered(POLISH), offered(PUBLIC));
   assertEquals(offered(AXE).filter((i) => !offered(POLISH).includes(i)), [297]);
+  assertEquals(offered(BREWERY).filter((i) => !offered(EARLIER_YIELD).includes(i)), [
+    298,
+    299,
+    300,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+  ]);
+  assert(!ITEMS[301] && !ITEM_NAMES[301] && !addable(301), "Ancient Brewery is a saved station, not an item");
   assertEquals(
     offered(PATCH).filter((i) => !offered(OLD).includes(i)).length,
     items.filter((i) => i >= 258 && i <= 275 && addable(i)).length,
@@ -316,15 +339,15 @@ Deno.test("version switch: a choice only where the rules differ; notes say wheth
   assertEquals(versionNote({ detected: SHELL, rules: SHELL, saved: "0.9.5.0" }), "from this save (0.9.5.0)");
   assertEquals(versionNote({ detected: OLD, rules: OLD, saved: "0.8.5.0" }), "from this save (0.8.5.0, so 0.8.1.5's rules)");
   assertEquals(versionNote({ detected: OLD, rules: NEW, saved: "0.8.1.5" }), "chosen; this save is 0.8.1.5");
-  assertEquals(versionNote({ rules: EARLIER_YIELD }), "this save names no version");
+  assertEquals(versionNote({ rules: BREWERY }), "this save names no version");
   assertEquals(versionNote({ rules: OLD }), "chosen; this save names no version");
-  assertEquals(versionNote({ rules: EARLIER_YIELD, saved: "beta" }), "this save's version, beta, is unreadable");
+  assertEquals(versionNote({ rules: BREWERY, saved: "beta" }), "this save's version, beta, is unreadable");
   // A Player.save without VERSION parses to NO_VERSION, which names none.
   const grid = [0, 1, 2, 3, 4].map(() => [1, 1, 1, 1, 1]);
   const bare = parsePlayer([{ worldGrid: grid }]);
   assertEquals(bare.version, NO_VERSION);
   assertEquals(detectVersion(bare.version), undefined);
-  assertEquals(versionNote({ rules: EARLIER_YIELD, saved: bare.version }), "this save names no version");
+  assertEquals(versionNote({ rules: BREWERY, saved: bare.version }), "this save names no version");
   assertEquals(versionNote({ rules: OLD, saved: bare.version }), "chosen; this save names no version");
   assertEquals(parsePlayer([{ worldGrid: grid, VERSION: "0.9.6.5" }]).version, NEW);
   assertEquals([ownRules({ rules: OLD }), ownRules({ detected: OLD, rules: NEW })], [CHANNELS.latest, OLD]);
@@ -409,17 +432,19 @@ Deno.test("version switch: the save's version and Latest, the one in use pressed
   }
 });
 
-Deno.test("version switch: 1.0.2.8 hides the switch; all earlier releases retain their own harvest rules", () => {
-  for (const detected of [NEW, TESTER, RELEASE, PUBLIC, POLISH, AXE, COOLDOWN, LANTERN, WEIGHT, HARVEST, EARLIER_YIELD, undefined]) {
-    const rules = detected ?? EARLIER_YIELD;
+Deno.test("version switch: 1.0.5.0 hides the switch; earlier releases retain their own rules", () => {
+  for (
+    const detected of [NEW, TESTER, RELEASE, PUBLIC, POLISH, AXE, COOLDOWN, LANTERN, WEIGHT, HARVEST, EARLIER_YIELD, BREWERY, undefined]
+  ) {
+    const rules = detected ?? BREWERY;
     assertEquals(ownRules({ detected, rules }), rules);
     assertEquals(
       switchOptions({ detected, rules }).map((o) => [o.label, o.version]),
-      detected && !sameRules(detected, EARLIER_YIELD) ? [[detected, detected], ["Latest", EARLIER_YIELD]] : [["Latest", EARLIER_YIELD]],
+      detected && !sameRules(detected, BREWERY) ? [[detected, detected], ["Latest", BREWERY]] : [["Latest", BREWERY]],
     );
   }
-  assertEquals(versionSwitch({ detected: EARLIER_YIELD, rules: EARLIER_YIELD }, () => {}), null);
-  assertEquals(versionSwitch({ rules: EARLIER_YIELD }, () => {}), null);
+  assertEquals(versionSwitch({ detected: BREWERY, rules: BREWERY }, () => {}), null);
+  assertEquals(versionSwitch({ rules: BREWERY }, () => {}), null);
   assertEquals(overrideOf(TESTER, TESTER), undefined);
   assertEquals(overrideOf(NEW, TESTER), NEW);
   assertEquals(versionNote({ detected: TESTER, rules: TESTER, saved: TESTER }), "from this save (0.9.9.7)");
