@@ -78,7 +78,7 @@ Deno.test("merchants: prices match gml_Object_databank_Alarm_1, shown as the gam
     [
       ["Steel Greatsword", 30],
       ["Iron Arrow", 0.06],
-      ["Lamp Oil", 10],
+      ["Lamp Oil", 5],
       ["Map Ledger", 10],
       ["Sickness Remedy", 0.45],
       ["Steel Shield", 12.5],
@@ -147,6 +147,26 @@ Deno.test("merchants: 1.0.2.5 and later include Gurb-Gurb's Lantern, with unchan
   }
   assertEquals(waresOfIn(-1, "1.0.2.5"), []);
   assertEquals(STOCK, before, "the baseline stock is not mutated by a selected version");
+});
+
+Deno.test("merchants: 1.0.5.1 prices oil and Lantern at five silver, preserving prior prices, stock and order", () => {
+  for (const rules of VERSIONS) {
+    const latest = atLeast(rules, "1.0.5.1");
+    assertEquals([priceOf(110, rules), priceOf(112, rules)], latest ? [5, 5] : [3.5, 10]);
+    if (!latest) continue;
+    for (const being of TRADERS) {
+      assertEquals(stockOf(being, rules), stockOf(being, "1.0.5.0"));
+      assertEquals(waresIn(being, rules), waresIn(being, "1.0.5.0"));
+      const current = waresOfIn(being, rules);
+      for (const old of waresOfIn(being, "1.0.5.0")) {
+        assertEquals(
+          current.find((w) => w.index === old.index),
+          old.index === 110 || old.index === 112 ? { ...old, price: 5, coins: { gold: 0, silver: 5, copper: 0 } } : old,
+        );
+      }
+    }
+    assertEquals([sortWeight(110, rules), sortWeight(112, rules)], [1995, 1955]);
+  }
 });
 
 Deno.test("merchants: the Storage Chest, Grand Mother's magic and her Magus' Shard from stage 30", () => {

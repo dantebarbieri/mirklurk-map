@@ -89,7 +89,7 @@ Deno.test("condition: current and maximum values, fuel in turns, wetness in perc
   ]);
   assertEquals(conditionOf({ index: 54 }).durability?.value, 300, "not saved: full, as a new one is");
   assertEquals(conditionParts(conditionOf({ index: 25, durability: 1 })), [{ text: "Portions left 1/5", low: true }]);
-  assertEquals(conditionParts(conditionOf({ index: 112, durability: 87.5 })), [{ text: "Oil left 87.5/150", low: false }]);
+  assertEquals(conditionParts(conditionOf({ index: 112, durability: 87.5 })), [{ text: "Oil left 87.5/220", low: false }]);
   assertEquals(conditionParts(conditionOf({ index: 72, durability: 100, wet: 0 })), [], "coins show nothing");
   assertEquals([wetText(0), wetText(0.0001), wetText(1)], ["0%", "<0.1%", "100%"]);
 });
@@ -108,4 +108,18 @@ Deno.test("condition: a raw item record from a save reads as its condition field
   assertEquals(itemState(rec), { index: 4, durability: 50, burnTimeLeft: undefined, wet: 0.25 });
   assertEquals(conditionOf(itemState(rec)), conditionOf({ index: 4, durability: 50, wet: 0.25 }));
   assert(isWet(itemState(rec)) && !isWet(itemState({ index: 23, wet: 0 })));
+});
+
+Deno.test("condition: 1.0.5.1 raises oil capacity without topping up a saved bottle or changing lantern fuel", () => {
+  const saved = { index: 112, durability: 150 };
+  for (const rules of VERSIONS) {
+    const max = atLeast(rules, "1.0.5.1") ? 220 : 150;
+    assertEquals(durabilityMax(112, rules), max);
+    assertEquals(conditionOf(saved, rules).durability, { kind: "oil", value: 150, max });
+    assertEquals(conditionOf({ index: 112 }, rules).durability, { kind: "oil", value: max, max });
+    assertEquals(needsFuel(saved, rules), max === 220);
+    assert(!needsRepair(saved, rules));
+  }
+  assertEquals(saved.durability, 150, "viewing Latest does not migrate or refill the save");
+  assertEquals([fuelMax(110), fuelMax(111), durabilityMax(110), durabilityMax(111)], [100, 120, 50, 120]);
 });

@@ -39,7 +39,7 @@ import { cheatedInfo } from "../src/cheated.ts";
 import { readMarker } from "../src/marker.ts";
 import { decodeJson, decodeTilemap, parsePlayer } from "../src/save.ts";
 import { Ground, groundMap } from "../src/editor/ground.ts";
-import { playerRecord } from "../src/save-record.ts";
+import { isRec, playerRecord } from "../src/save-record.ts";
 import { loadWorld } from "../src/world.ts";
 import { identify, newToken, packSave, SHARE_INTERVAL, unpackSave, worldId } from "../src/sharing-format.ts";
 import { countCoins } from "../src/coins.ts";
@@ -147,14 +147,14 @@ async function fixture(root: string, version = "0.8.1.5") {
       parentIndex: 13,
       X: 33,
       Y: 900,
-      ...(["1.0.2.0", "1.0.2.5", "1.0.2.6", "1.0.2.7", "1.0.2.8", "1.0.5.0"].includes(version) ? { locked: true } : {}),
+      ...(["1.0.2.0", "1.0.2.5", "1.0.2.6", "1.0.2.7", "1.0.2.8", "1.0.5.0", "1.0.5.1"].includes(version) ? { locked: true } : {}),
       gridSave: [[E, E, E, E], [E, E, E, E]],
     }],
   };
   const player = [{
     VERSION: version,
-    ...(version === "1.0.5.0" ? { darksightTime: 30.25, aeList: [32], futurePotionState: { keep: [300, 309] } } : {}),
-    ...(["1.0.2.0", "1.0.2.5", "1.0.2.6", "1.0.2.7", "1.0.2.8", "1.0.5.0"].includes(version)
+    ...(["1.0.5.0", "1.0.5.1"].includes(version) ? { darksightTime: 30.25, aeList: [32], futurePotionState: { keep: [300, 309] } } : {}),
+    ...(["1.0.2.0", "1.0.2.5", "1.0.2.6", "1.0.2.7", "1.0.2.8", "1.0.5.0", "1.0.5.1"].includes(version)
       ? {
         MDrainCooldown: 117,
         equipSETS: [10, 20, true],
@@ -195,7 +195,19 @@ async function fixture(root: string, version = "0.8.1.5") {
 const mtime = async (path: string) => (await Deno.stat(path)).mtime!.getTime();
 
 for (
-  const version of ["1.0.0.0", "1.0.1.0", "1.0.1.5", "1.0.1.8", "1.0.2.0", "1.0.2.5", "1.0.2.6", "1.0.2.7", "1.0.2.8", "1.0.5.0"] as const
+  const version of [
+    "1.0.0.0",
+    "1.0.1.0",
+    "1.0.1.5",
+    "1.0.1.8",
+    "1.0.2.0",
+    "1.0.2.5",
+    "1.0.2.6",
+    "1.0.2.7",
+    "1.0.2.8",
+    "1.0.5.0",
+    "1.0.5.1",
+  ] as const
 ) {
   Deno.test(`editor session: synthetic ${version} save exports and undoes byte-exact, preserving version and unknown fields`, async () => {
     const root = await Deno.makeTempDir({ prefix: "mirklurk-release-" });
@@ -218,7 +230,23 @@ for (
       assertEquals(parsePlayer(edited).version, version);
       await s.undo(0);
       assertEquals(await exportedPlayer(), original);
-      if (["1.0.2.0", "1.0.2.5", "1.0.2.6", "1.0.2.7", "1.0.2.8", "1.0.5.0"].includes(version)) {
+      if (version === "1.0.5.0" || version === "1.0.5.1") {
+        await s.apply(player, (draft) => {
+          assertEquals(addItems(playerRecord(draft), 112, 1, version).added, 1);
+          return "Add versioned Lamp Oil";
+        });
+        const oilPlayer = playerRecord(decodeJson(await exportedPlayer()));
+        const contents = carriedBags(oilPlayer)[0].grid.flat().filter(isRec);
+        assertEquals(contents.map((c) => [c.index, c.durability]), [
+          [112, version === "1.0.5.1" ? 220 : 150],
+          [112, version === "1.0.5.1" ? 220 : 150],
+        ]);
+        assertEquals(oilPlayer.darksightTime, playerRecord(raw).darksightTime);
+        assertEquals(oilPlayer.futurePotionState, playerRecord(raw).futurePotionState);
+        await s.undo(0);
+        assertEquals(await exportedPlayer(), original);
+      }
+      if (["1.0.2.0", "1.0.2.5", "1.0.2.6", "1.0.2.7", "1.0.2.8", "1.0.5.0", "1.0.5.1"].includes(version)) {
         await s.apply(player, (draft) => {
           const record = playerRecord(draft);
           assertEquals(addItems(record, 3, 1).added, 1);

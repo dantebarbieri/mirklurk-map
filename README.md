@@ -1,6 +1,6 @@
 # MirkMap · Mirklurk World Viewer
 
-**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.5.0**, retaining earlier save support from 0.8.1.5 onward, published at
+**MirkMap** is a small browser-based viewer for **Mirklurk 1.0.5.1**, retaining earlier save support from 0.8.1.5 onward, published at
 **https://map.mirklurk.danteb.com**. Open a character's save folder and it shows:
 
 - the 5×5 world with every zone under its in-game name (`UI.ini [LocTitles]`) and coordinate (`A,1`–`E,5`), each explored zone drawn with
@@ -15,7 +15,7 @@
   explored entrance to see the inside, or a creature, NPC or your own marker to see hit points, attacks, a merchant's wares or your
   wellbeing, inventory and journal.
 
-It follows **Latest**, Mirklurk 1.0.5.0, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
+It follows **Latest**, Mirklurk 1.0.5.1, building on what the 0.8.9.9 beta brought: the Survivors' camp in a Savage Mirk (Wilda, her
 Survivors and Grand Mother's hut) and its side quest, the Mirkfangs and The Terror, Grand Mother's magic wares, the hidden Magus realm a
 Magus' Shard opens and Magus Clay's end in it, the Storage Chest, and placeables you can flip as you place them. 0.9.1.0 added large flint
 and the Flint Dagger made from it. Each save names the version that wrote it, and MirkMap and the save editor follow it, so a 0.8.1.5 save
@@ -601,15 +601,16 @@ Restoring a backup undoes edits, not the mark. On a computer that never saved ed
 
 ## Game versions
 
-**Latest is public Mirklurk 1.0.5.0**, Steam build 27564846, announced on 21 December 2026 at 08:06:14 UTC (Steam news 1852363463746759). It
-follows 1.0.2.8 (build 27311110), whose UTC release date remains unknown: no Steam news announcement naming it was found; installation and
-discovery timestamps are not release dates. That follows 1.0.2.7 (build 27287517), announced on 10 December 2026 at 12:35:11 UTC, which
-follows 1.0.2.6 (build 27254498, announced on 9 December 2026 at 09:17:53 UTC), which follows 1.0.2.5 (build 27226369, announced on 8
-December 2026 at 08:59:23 UTC), which follows 1.0.2.0 (build 27110335, announced on 3 December 2026 at 08:52:59 UTC), which follows 1.0.1.8
-(build 27081425, announced on 2 December 2026 at 08:07:33 UTC), which follows 1.0.1.5 (build 26967583), announced on 27 November 2026 at
-08:15:26 UTC, and 1.0.1.0 (build 26946940), announced on 26 November 2026 at 11:50:32 UTC. That follows public 1.0.0.0 (build 26915460),
-announced as **Patch 1.0 - Leaving Early Access!** on 25 November 2026 at 08:02:15 UTC. That announcement names 1.0; its installed build and
-save writer name 1.0.0.0. There is no active Beta channel.
+**Latest is public Mirklurk 1.0.5.1**, Steam build 27592320, announced on 22 December 2026 at 08:36:35 UTC (Steam news 1852363463750557). It
+follows 1.0.5.0 (build 27564846), announced on 21 December 2026 at 08:06:14 UTC (Steam news 1852363463746759), which follows 1.0.2.8 (build
+27311110), whose UTC release date remains unknown: no Steam news announcement naming it was found; installation and discovery timestamps are
+not release dates. That follows 1.0.2.7 (build 27287517), announced on 10 December 2026 at 12:35:11 UTC, which follows 1.0.2.6 (build
+27254498, announced on 9 December 2026 at 09:17:53 UTC), which follows 1.0.2.5 (build 27226369, announced on 8 December 2026 at 08:59:23
+UTC), which follows 1.0.2.0 (build 27110335, announced on 3 December 2026 at 08:52:59 UTC), which follows 1.0.1.8 (build 27081425, announced
+on 2 December 2026 at 08:07:33 UTC), which follows 1.0.1.5 (build 26967583), announced on 27 November 2026 at 08:15:26 UTC, and 1.0.1.0
+(build 26946940), announced on 26 November 2026 at 11:50:32 UTC. That follows public 1.0.0.0 (build 26915460), announced as **Patch 1.0 -
+Leaving Early Access!** on 25 November 2026 at 08:02:15 UTC. That announcement names 1.0; its installed build and save writer name 1.0.0.0.
+There is no active Beta channel.
 
 The previous public release was Mirklurk 0.9.6.5 (Steam build 26778843), named in the patch announcement of 19 November 2026 UTC. The
 cumulative comparison against 0.9.5.6 adds three defined items, two creatures, changed Geomancer stats and latent spider-cave content;
@@ -630,10 +631,10 @@ gone. MirkMap has the rules of each of them (0.9.0.0's are the beta's, 0.9.0.2's
 one line to change.
 
 - **Which rules apply.** A save names the version that wrote it (`VERSION` in `Player.save`, from `save_player`). MirkMap uses the newest
-  rules it has that are no newer than that, so a later build gets 1.0.5.0's and an older one 0.8.1.5's; a save that names no version gets
+  rules it has that are no newer than that, so a later build gets 1.0.5.1's and an older one 0.8.1.5's; a save that names no version gets
   Latest's. For an older save whose version's rules differ from Latest's, a version switch, beside Realistic and in the save editor under
   the character's name, offers the save's own version and **Latest**: pick Latest to see the world as it will be once the current game loads
-  and saves it. A 1.0.5.0 save, or one that names no version, shows no switch; all earlier saves, including 1.0.2.8, retain their own item,
+  and saves it. A 1.0.5.1 save, or one that names no version, shows no switch; all earlier saves, including 1.0.5.0, retain their own item,
   trader and harvest rules and offer **Latest**. Older 0.9.5.x saves get a switch, although those older versions still share their own
   modeled rules. The pick lasts for that character while the page is open, through live reloads; another character follows its own save, and
   picking the save's own version follows the save again.
@@ -999,6 +1000,19 @@ one line to change.
   reproduction. The announced quick-key persistence fix has no new matching code delta against 1.0.2.8. Turkish Bestiary coverage and new
   localized item/effect labels do not translate MirkMap. Item names/metadata and map art are regenerated from this build; the Campfire
   inventory icon belongs to the separate wiki-art refresh.
+- **What 1.0.5.1 changes.** Lamp Oil's capacity rises from 150 to 220 units (`databank_Alarm_1`). The viewer's oil gauge, newly added
+  bottles, per-item oil edits and **Refuel all** use 220 under Latest and keep 150 under every earlier version's rules. Merely viewing or
+  loading a saved bottle does not top it up: 150 saved units become 150/220 under Latest. Merchant purchase prices also change: Lamp Oil
+  drops from ten to five silver, and Lantern rises from 3.5 to five; historical prices, stock and display order remain intact. Lantern and
+  Masterwork Lantern still hold 100 and 120 fuel turns, and the game's compatible refill action still transfers at most ten units per
+  application (`scr_items::items_bonus_apply`); MirkMap's explicit **Refuel all** fills to capacity rather than simulating that action. The
+  new persisted `Settings.ini` option `GridSnap`, default off, makes controller inventory snapping optional; the `InventorySnap` label,
+  reset-button layout and hover sounds are game UI only. It is not a new `Player.save` field, and MirkMap does not read or edit game
+  settings. `save_player` changes only VERSION to 1.0.5.1; Dark Vision and unknown fields remain untouched. The inherited oil-loot upper
+  bound rises from 82 to 121 (nearest-even rounding), and treasure price-budget eligibility sees the new prices, but MirkMap does not roll
+  loot, compute oil weight or simulate sale-condition values. No item IDs, recipes, names, terrain or generation algorithms change; this is
+  not a claim that price-filtered loot draws stay identical. Regenerated item metadata changes only Lamp Oil capacity; names, map art and
+  bundled wiki pictures are unchanged. The combined 1.0.5.0/1.0.5.1 wiki catalog refresh remains separate.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The
@@ -1007,11 +1021,12 @@ one line to change.
 
 ## How the guesses work
 
-All rules below were read from the decompiled game (UndertaleModCli, public 1.0.5.0, binary SHA256
-`10919D81031BC28008551A4591D87735846FB09868E76EA5ACCA03FEBB1694C5`, compared against 1.0.2.8, then 1.0.2.7, 1.0.2.6, 1.0.2.5, 1.0.2.0,
-1.0.1.8 and 1.0.1.5, then 1.0.1.0 and 1.0.0.0, which was compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons against
-0.9.5.6's, 0.9.5.5's, 0.9.5.3's, 0.9.5.0's, 0.9.2.0's, 0.9.1.2's, 0.9.1.0's, 0.9.0.2's, 0.9.0.1's, 0.9.0.0's, 0.8.9.9's and 0.8.1.5's); the
-entry names are given so they can be re-checked after an update. Where 0.8.1.5's differ, [Game versions](#game-versions) says how.
+All rules below were read from the decompiled game (UndertaleModCli, public 1.0.5.1, binary SHA256
+`2BD48042216356B70DA6882A9C640FABE82347C1B3222E925F37308CE9086F57`, compared against 1.0.5.0, then 1.0.2.8, 1.0.2.7, 1.0.2.6, 1.0.2.5,
+1.0.2.0, 1.0.1.8 and 1.0.1.5, then 1.0.1.0 and 1.0.0.0, which was compared against both 0.9.9.7 and 0.9.6.5, with earlier comparisons
+against 0.9.5.6's, 0.9.5.5's, 0.9.5.3's, 0.9.5.0's, 0.9.2.0's, 0.9.1.2's, 0.9.1.0's, 0.9.0.2's, 0.9.0.1's, 0.9.0.0's, 0.8.9.9's and
+0.8.1.5's); the entry names are given so they can be re-checked after an update. Where 0.8.1.5's differ, [Game versions](#game-versions)
+says how.
 
 Historical save rules remain versioned; the release never regenerates a saved world.
 

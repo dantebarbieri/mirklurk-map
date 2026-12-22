@@ -857,7 +857,7 @@ Deno.test("condition: Repair all, Refuel all and Dry all restore what each item 
 
   assertEquals(indexes(refuelAll(p)), [110, 112]);
   assertEquals(cellsOf(g, 0, 0).map((c) => [c.durability, c.burnTimeLeft, c.lit]), [[50, 100, false], [50, 100, false]]);
-  assertEquals(cellsOf(g, 1, 0).map((c) => c.durability), [150, 150], "a full flask of oil");
+  assertEquals(cellsOf(g, 1, 0).map((c) => c.durability), [220, 220], "a full flask of oil");
 
   const dried = dryAll(p);
   assertEquals([indexes(dried.items), dried.body], [[54, 35], true]);
@@ -916,6 +916,25 @@ Deno.test("condition: orbs are made, repaired and set to 30 durability since 0.9
   assertThrows(() => setCondition(p, orbs[2].place, 267, { durability: 31 }), /at most 30/);
   assertEquals(repairAll(p).map((c) => c.index), [273, 270, 267]);
   assertEquals(all().map((c) => itemAt(p, c.place)!.durability), [30, 30, 30]);
+});
+
+Deno.test("condition: oil creation, edits and Refuel all use the selected version's capacity in every saved cell", () => {
+  for (const [rules, max] of [["1.0.5.0", 150], ["1.0.5.1", 220]] as const) {
+    assertEquals(newItem(112, 1, [0, 0], undefined, rules).durability, max);
+    const { p, g } = worn();
+    const oil = { slot: 8, path: [{ part: 0, x: 1, y: 0 }] };
+    for (const c of cellsOf(g, 1, 0)) c.futureOilField = { keep: true };
+    setCondition(p, oil, 112, { durability: max - 0.25 }, rules);
+    assertEquals(cellsOf(g, 1, 0).map((c) => c.durability), [max - 0.25, max - 0.25]);
+    assertThrows(() => setCondition(p, oil, 112, { durability: max + 1 }, rules), new RegExp(`at most ${max}`));
+    assertEquals(refuelAll(p, rules).map((c) => c.index), [110, 112]);
+    assertEquals(cellsOf(g, 1, 0).map((c) => [c.durability, c.futureOilField]), [
+      [max, { keep: true }],
+      [max, { keep: true }],
+    ]);
+    assertEquals(refuelAll(p, rules), []);
+    assertEquals(parseInventoryGrid(g).state, "saved");
+  }
 });
 
 Deno.test("items: 0.9.1.0's Flint (Large) stacks five to a cell, and its Flint Dagger is a one-handed weapon made with 20 durability", () => {
