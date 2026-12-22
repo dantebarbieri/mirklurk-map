@@ -132,7 +132,7 @@ export const ITEMS: Record<number, ItemData> = {
   108: { w: 3, h: 2, stack: 1, type: 22 },
   110: { w: 1, h: 2, stack: 1, type: 21, durability: 50, burn: 100 },
   111: { w: 1, h: 2, stack: 1, type: 21, durability: 120, burn: 120 },
-  112: { w: 1, h: 2, stack: 1, type: 27, durability: 150 },
+  112: { w: 1, h: 2, stack: 1, type: 27, durability: 220 },
   113: { w: 2, h: 1, stack: 5, type: 27, durability: 1 },
   114: { w: 1, h: 2, stack: 5, type: 27 },
   115: { w: 1, h: 2, stack: 5, type: 27 },

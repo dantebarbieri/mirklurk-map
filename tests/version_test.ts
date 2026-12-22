@@ -39,10 +39,11 @@ const WEIGHT: GameVersion = "1.0.2.6";
 const HARVEST: GameVersion = "1.0.2.7";
 const EARLIER_YIELD: GameVersion = "1.0.2.8";
 const BREWERY: GameVersion = "1.0.5.0";
+const OIL: GameVersion = "1.0.5.1";
 /** The branches before 0.9.0.0's release: 0.8.1.5 as Latest and the 0.8.9.9 beta. */
 const BEFORE = { latest: OLD, beta: BETA };
 
-Deno.test("version: public 1.0.5.0 has distinct item and merchant rules, preserving historical harvest rules and aliases", () => {
+Deno.test("version: public 1.0.5.1 has distinct oil and price rules, preserving historical rules and aliases", () => {
   assertEquals(VERSIONS, [
     "0.8.1.5",
     "0.8.9.9",
@@ -68,8 +69,9 @@ Deno.test("version: public 1.0.5.0 has distinct item and merchant rules, preserv
     "1.0.2.7",
     "1.0.2.8",
     "1.0.5.0",
+    "1.0.5.1",
   ]);
-  assertEquals(CHANNELS, { latest: BREWERY });
+  assertEquals(CHANNELS, { latest: OIL });
   assertEquals(CHANNEL_LABELS, { latest: "Latest", beta: "Beta" });
   assertEquals([
     channelOf(OLD),
@@ -99,7 +101,7 @@ Deno.test("version: public 1.0.5.0 has distinct item and merchant rules, preserv
     "0.9.6.5",
   ]);
   assertEquals(CHANNELS_TOOLTIP.split("\n"), [
-    "Latest: Mirklurk 1.0.5.0, the game's Steam release",
+    "Latest: Mirklurk 1.0.5.1, the game's Steam release",
   ]);
   assertEquals([channelOf(TERRAIN), versionLabel(TERRAIN)], [undefined, "0.9.5.5"]);
   assert(sameRules(TERRAIN, LANGUAGE) && !sameRules(NEW, TERRAIN));
@@ -111,7 +113,7 @@ Deno.test("version: public 1.0.5.0 has distinct item and merchant rules, preserv
   assertEquals(channelOf(BLOCK), undefined);
   assert(!sameRules(NEW, BLOCK) && atLeast(NEW, BLOCK));
   // The generated data (items, beings, art) is read from the newest version.
-  assertEquals(NEWEST, BREWERY);
+  assertEquals(NEWEST, OIL);
   assertEquals([channelOf(TESTER), versionLabel(TESTER)], [undefined, "0.9.9.7"]);
   assertEquals([channelOf(RELEASE), versionLabel(RELEASE)], [undefined, "1.0.0.0"]);
   assertEquals([channelOf(PUBLIC), versionLabel(PUBLIC)], [undefined, "1.0.1.0"]);
@@ -121,7 +123,13 @@ Deno.test("version: public 1.0.5.0 has distinct item and merchant rules, preserv
   assertEquals([channelOf(LANTERN), versionLabel(LANTERN)], [undefined, "1.0.2.5"]);
   assertEquals([channelOf(WEIGHT), versionLabel(WEIGHT)], [undefined, "1.0.2.6"]);
   assertEquals([channelOf(HARVEST), versionLabel(HARVEST)], [undefined, "1.0.2.7"]);
-  assertEquals([channelOf(BREWERY), versionLabel(BREWERY)], ["latest", "Latest (1.0.5.0)"]);
+  assertEquals([channelOf(BREWERY), versionLabel(BREWERY)], [undefined, "1.0.5.0"]);
+  assertEquals([channelOf(OIL), versionLabel(OIL)], ["latest", "Latest (1.0.5.1)"]);
+  for (const earlier of VERSIONS.filter((v) => v !== OIL)) {
+    assert(!sameRules(OIL, earlier) && !sameRules(earlier, OIL), `oil capacity and prices differ from ${earlier}`);
+  }
+  for (const index of Object.keys(ITEMS).map(Number)) assertEquals(hasItem(OIL, index), hasItem(BREWERY, index));
+  for (const index of Object.keys(BEINGS).map(Number)) assertEquals(hasBeing(OIL, index), hasBeing(BREWERY, index));
   assertEquals([channelOf(EARLIER_YIELD), versionLabel(EARLIER_YIELD)], [undefined, "1.0.2.8"]);
   for (const earlier of VERSIONS.filter((v) => v !== BREWERY)) {
     assert(!sameRules(BREWERY, earlier), `items/merchant stock differ from ${earlier}`);
@@ -203,6 +211,8 @@ Deno.test("version: a save's VERSION picks the newest rules no newer than it", (
     ["1.0.4.9", EARLIER_YIELD],
     ["1.0.5.0", BREWERY],
     ["1.0.5", BREWERY],
+    ["1.0.5.1", OIL],
+    ["1.0.5.2", OIL],
     ["0.8.5", OLD],
     ["0.8.9.8", OLD],
     ["0.8.9.10", BETA],
@@ -221,7 +231,7 @@ Deno.test("version: a save's VERSION picks the newest rules no newer than it", (
     ["0.9.5.7", LANGUAGE],
     ["0.9.6.0", LANGUAGE],
     ["0.9.6.6", NEW],
-    ["9.0.0.0", BREWERY],
+    ["9.0.0.0", OIL],
     // Older than any rules MirkMap has: the oldest.
     ["0.7.2.1", OLD],
     ["", undefined],
@@ -339,15 +349,15 @@ Deno.test("version switch: a choice only where the rules differ; notes say wheth
   assertEquals(versionNote({ detected: SHELL, rules: SHELL, saved: "0.9.5.0" }), "from this save (0.9.5.0)");
   assertEquals(versionNote({ detected: OLD, rules: OLD, saved: "0.8.5.0" }), "from this save (0.8.5.0, so 0.8.1.5's rules)");
   assertEquals(versionNote({ detected: OLD, rules: NEW, saved: "0.8.1.5" }), "chosen; this save is 0.8.1.5");
-  assertEquals(versionNote({ rules: BREWERY }), "this save names no version");
+  assertEquals(versionNote({ rules: OIL }), "this save names no version");
   assertEquals(versionNote({ rules: OLD }), "chosen; this save names no version");
-  assertEquals(versionNote({ rules: BREWERY, saved: "beta" }), "this save's version, beta, is unreadable");
+  assertEquals(versionNote({ rules: OIL, saved: "beta" }), "this save's version, beta, is unreadable");
   // A Player.save without VERSION parses to NO_VERSION, which names none.
   const grid = [0, 1, 2, 3, 4].map(() => [1, 1, 1, 1, 1]);
   const bare = parsePlayer([{ worldGrid: grid }]);
   assertEquals(bare.version, NO_VERSION);
   assertEquals(detectVersion(bare.version), undefined);
-  assertEquals(versionNote({ rules: BREWERY, saved: bare.version }), "this save names no version");
+  assertEquals(versionNote({ rules: OIL, saved: bare.version }), "this save names no version");
   assertEquals(versionNote({ rules: OLD, saved: bare.version }), "chosen; this save names no version");
   assertEquals(parsePlayer([{ worldGrid: grid, VERSION: "0.9.6.5" }]).version, NEW);
   assertEquals([ownRules({ rules: OLD }), ownRules({ detected: OLD, rules: NEW })], [CHANNELS.latest, OLD]);
@@ -432,19 +442,34 @@ Deno.test("version switch: the save's version and Latest, the one in use pressed
   }
 });
 
-Deno.test("version switch: 1.0.5.0 hides the switch; earlier releases retain their own rules", () => {
+Deno.test("version switch: 1.0.5.1 hides the switch; earlier releases retain their own rules", () => {
   for (
-    const detected of [NEW, TESTER, RELEASE, PUBLIC, POLISH, AXE, COOLDOWN, LANTERN, WEIGHT, HARVEST, EARLIER_YIELD, BREWERY, undefined]
+    const detected of [
+      NEW,
+      TESTER,
+      RELEASE,
+      PUBLIC,
+      POLISH,
+      AXE,
+      COOLDOWN,
+      LANTERN,
+      WEIGHT,
+      HARVEST,
+      EARLIER_YIELD,
+      BREWERY,
+      OIL,
+      undefined,
+    ]
   ) {
-    const rules = detected ?? BREWERY;
+    const rules = detected ?? OIL;
     assertEquals(ownRules({ detected, rules }), rules);
     assertEquals(
       switchOptions({ detected, rules }).map((o) => [o.label, o.version]),
-      detected && !sameRules(detected, BREWERY) ? [[detected, detected], ["Latest", BREWERY]] : [["Latest", BREWERY]],
+      detected && !sameRules(detected, OIL) ? [[detected, detected], ["Latest", OIL]] : [["Latest", OIL]],
     );
   }
-  assertEquals(versionSwitch({ detected: BREWERY, rules: BREWERY }, () => {}), null);
-  assertEquals(versionSwitch({ rules: BREWERY }, () => {}), null);
+  assertEquals(versionSwitch({ detected: OIL, rules: OIL }, () => {}), null);
+  assertEquals(versionSwitch({ rules: OIL }, () => {}), null);
   assertEquals(overrideOf(TESTER, TESTER), undefined);
   assertEquals(overrideOf(NEW, TESTER), NEW);
   assertEquals(versionNote({ detected: TESTER, rules: TESTER, saved: TESTER }), "from this save (0.9.9.7)");

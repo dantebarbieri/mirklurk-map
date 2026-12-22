@@ -90,7 +90,7 @@ Deno.test("gather: details name the yield, unripe and refilling states and lefto
 
 Deno.test("gather: 1.0.2.8 turnips yield earlier, preserving both looks and every historical version's yields", () => {
   for (const rules of VERSIONS) {
-    const yields: ([number, number] | null)[] = rules === "1.0.2.8" || rules === "1.0.5.0"
+    const yields: ([number, number] | null)[] = rules === "1.0.2.8" || rules === "1.0.5.0" || rules === "1.0.5.1"
       ? [null, [1, 1], [1, 1], [2, 2], [2, 2]]
       : rules === "1.0.2.7"
       ? [null, null, [1, 1], [1, 1], [2, 2]]

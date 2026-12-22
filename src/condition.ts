@@ -42,9 +42,10 @@ export const stacksMatch = (a: ItemState, b: ItemState): boolean =>
 
 /**
  * Item `index`'s durabilityMax under `rules`: the item database's, except that before 0.9.0.1 the orbs had 1, never worn; since
- * then 30, and each cast wears 1 (item_durloss).
+ * then 30, and each cast wears 1 (item_durloss). Lamp Oil holds 150 units before 1.0.5.1 and 220 since.
  */
 export function durabilityMax(index: number, rules: GameVersion = NEWEST): number | undefined {
+  if (index === LAMP_OIL && !atLeast(rules, "1.0.5.1")) return 150;
   const max = ITEMS[index]?.durability;
   return max !== undefined && isOrb(index) && !atLeast(rules, "0.9.0.1") ? 1 : max;
 }

@@ -1,4 +1,4 @@
-// What the traders sell and how trading works, audited through Mirklurk 1.0.5.0 with historical stock and price rules
+// What the traders sell and how trading works, audited through Mirklurk 1.0.5.1 with historical stock and price rules
 // (decompiled GML). References name the source entry.
 
 import { type Coins, coinsView, priceCoins } from "./coins.ts";
@@ -49,7 +49,7 @@ export function stockOf(being: number, rules: GameVersion): readonly number[] {
 
 /**
  * Every ware's itemDB entry (gml_Object_databank_Alarm_1): price in silver, size in inventory cells (its sprite's size ÷ 16)
- * and item type, as 0.9.0.1 set them (`priceOf` has earlier prices). The databank's crafting-cost floor raises none of these prices.
+ * and item type, as of 1.0.5.1 (`priceOf` has earlier prices). The databank's crafting-cost floor raises none of these prices.
  */
 const WARE_DATA: Readonly<Record<number, readonly [price: number, w: number, h: number, type: number]>> = {
   8: [20, 1, 4, 16], // Steel Longsword
@@ -72,8 +72,8 @@ const WARE_DATA: Readonly<Record<number, readonly [price: number, w: number, h: 
   86: [2, 1, 2, 13], // Sickness Cure
   105: [6.5, 2, 4, 17], // Longbow (Cypress)
   106: [10, 2, 4, 17], // Longbow (Yew)
-  110: [3.5, 1, 2, 21], // Lantern
-  112: [10, 1, 2, 27], // Lamp Oil
+  110: [5, 1, 2, 21], // Lantern
+  112: [5, 1, 2, 27], // Lamp Oil
   113: [0.75, 2, 1, 27], // Cloth Repair Kit
   114: [0.45, 1, 2, 27], // Wood Repair Kit
   115: [1, 1, 2, 27], // Metal Repair Kit
@@ -121,10 +121,13 @@ export const PRICES: Readonly<Record<number, number>> = Object.fromEntries(
 
 /** Prices before 0.9.0.1, which raised Poison Arrow II's from 12 to 25 copper. */
 const PRICES_BEFORE_0901: Readonly<Record<number, number>> = { 219: 0.12 };
+/** Before 1.0.5.1, a Lantern cost 3.5 silver and Lamp Oil 10. */
+const PRICES_BEFORE_1051: Readonly<Record<number, number>> = { 110: 3.5, 112: 10 };
 
 /** What ware `index` costs under `rules`, in silver. */
 export const priceOf = (index: number, rules: GameVersion): number =>
-  (!atLeast(rules, "0.9.0.1") ? PRICES_BEFORE_0901[index] : undefined) ?? PRICES[index];
+  (!atLeast(rules, "0.9.0.1") ? PRICES_BEFORE_0901[index] : undefined) ??
+    (!atLeast(rules, "1.0.5.1") ? PRICES_BEFORE_1051[index] : undefined) ?? PRICES[index];
 
 /** How far inventory_sort (gml_GlobalScript_scr_basic_useful) pushes some item types back, by type. */
 const TYPE_SHIFT: Readonly<Record<number, number>> = { 25: 500, 24: 450, 20: 400, 14: 300, 18: 200, 22: 100, 26: 50, 27: 40, 23: 30 };
