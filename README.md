@@ -1012,7 +1012,10 @@ one line to change.
   bound rises from 82 to 121 (nearest-even rounding), and treasure price-budget eligibility sees the new prices, but MirkMap does not roll
   loot, compute oil weight or simulate sale-condition values. No item IDs, recipes, names, terrain or generation algorithms change; this is
   not a claim that price-filtered loot draws stay identical. Regenerated item metadata changes only Lamp Oil capacity; names, map art and
-  bundled wiki pictures are unchanged. The combined 1.0.5.0/1.0.5.1 wiki catalog refresh remains separate.
+  bundled wiki pictures are unchanged by the game patch. The accepted combined post-publication wiki refresh verifies 580 public titles on
+  27 December 2026, including both version pages, the new consumables and Ancient Brewery. It bundles cropped icons for the eleven new
+  carried items and the version-qualified Campfire replacement; older game rules still exclude the new items. Ancient Brewery remains a
+  saved station with game map art, not a portable inventory item.
 - **What is 0.8.9.9's in all.** Names, pictures and the other unchanged databank values. 0.8.9.9 also changed a few that MirkMap does not
   show (some foods' AP costs, two battleaxes' patterns, a glove's bonus, how much Wilda wanders), named being 35 a Survivor (0.8.1.5's
   unused "Unwanted Guard") and redrew four tiles (Hinderance 122 and 132, Ruin 23 and 24), which realistic mode draws as 0.8.9.9 does. The

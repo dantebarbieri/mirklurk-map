@@ -1,5 +1,5 @@
 {
-  "verified": "2026-12-16",
+  "verified": "2026-12-27",
   "beings": {
     "0": {
       "file": "assets/wiki/being_0.17df91722d.png",
@@ -502,10 +502,10 @@
       "source": "Rock_icon_(cropped).png"
     },
     "38": {
-      "file": "assets/wiki/item_38.c555ec2c69.png",
+      "file": "assets/wiki/item_38.fbd13d3148.png",
       "w": 240,
       "h": 200,
-      "source": "Campfire_icon_(cropped).png"
+      "source": "Campfire_icon_(1.0.5.0,_cropped).png"
     },
     "39": {
       "file": "assets/wiki/item_39.4292cfe7a4.png",
@@ -1970,6 +1970,72 @@
       "w": 75,
       "h": 220,
       "source": "Flint_Axe_icon_(cropped).png"
+    },
+    "298": {
+      "file": "assets/wiki/item_298.5d73120243.png",
+      "w": 70,
+      "h": 225,
+      "source": "Simple_Cairn_icon_(cropped).png"
+    },
+    "299": {
+      "file": "assets/wiki/item_299.5e3d71af39.png",
+      "w": 65,
+      "h": 210,
+      "source": "Distinct_Cairn_icon_(cropped).png"
+    },
+    "300": {
+      "file": "assets/wiki/item_300.62eb62fef8.png",
+      "w": 96,
+      "h": 208,
+      "source": "Ancient_Energy_icon_(cropped).png"
+    },
+    "302": {
+      "file": "assets/wiki/item_302.a7d327a63b.png",
+      "w": 112,
+      "h": 224,
+      "source": "Flask_of_Ancient_Flames_icon_(cropped).png"
+    },
+    "303": {
+      "file": "assets/wiki/item_303.bd64e2eaad.png",
+      "w": 72,
+      "h": 208,
+      "source": "Time_Bender's_Brew_icon_(cropped).png"
+    },
+    "304": {
+      "file": "assets/wiki/item_304.82cfde837f.png",
+      "w": 64,
+      "h": 216,
+      "source": "Ancient_Antidote_icon_(cropped).png"
+    },
+    "305": {
+      "file": "assets/wiki/item_305.771d9577f8.png",
+      "w": 104,
+      "h": 224,
+      "source": "Potion_of_Silt_Blood_icon_(cropped).png"
+    },
+    "306": {
+      "file": "assets/wiki/item_306.f77ee9d5fe.png",
+      "w": 70,
+      "h": 230,
+      "source": "Poison_Arrow_IV_icon_(cropped).png"
+    },
+    "307": {
+      "file": "assets/wiki/item_307.652dcfc362.png",
+      "w": 112,
+      "h": 200,
+      "source": "Sight_of_the_Scaalmyr_icon_(cropped).png"
+    },
+    "308": {
+      "file": "assets/wiki/item_308.da922ecc89.png",
+      "w": 88,
+      "h": 96,
+      "source": "Intact_Bat_Eye_icon_(cropped).png"
+    },
+    "309": {
+      "file": "assets/wiki/item_309.4bb96792fa.png",
+      "w": 96,
+      "h": 192,
+      "source": "Salve_of_Wonders_icon_(cropped).png"
     }
   },
   "places": {
