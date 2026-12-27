@@ -43,6 +43,7 @@ const PLACES: Record<string, string> = {
 };
 // These published replacements keep the earlier wiki files intact.
 const ITEM_IMAGES: Record<number, string> = {
+  38: "Campfire_icon_(1.0.5.0,_cropped).png",
   58: "Steel_Shield_icon_(0.9.6.5,_cropped).png",
   195: "Shabby_Leather_Leg_Armor_icon_(0.9.6.5,_cropped).png",
   224: "Branch_(Elderwort)_icon_(0.9.6.5,_cropped).png",

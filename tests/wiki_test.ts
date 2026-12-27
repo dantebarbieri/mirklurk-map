@@ -73,6 +73,8 @@ Deno.test("wiki links: public release and historical compatibility titles are ve
       "1.0.2.6",
       "1.0.2.7",
       "1.0.2.8",
+      "1.0.5.0",
+      "1.0.5.1",
     ]
   ) {
     assertEquals(wikiUrl(`Version ${version}`), `https://mirklurk.wiki/w/Version_${version}`);
@@ -141,4 +143,18 @@ Deno.test("wiki links: Magus Clay the NPC and the boss in his realm have separat
   assertEquals(entityWiki("Magus Clay", "Bestiary", 41), "https://mirklurk.wiki/w/Magus_Clay_(boss)");
   assertEquals(entityWiki("Carcass: Magus Clay", "Loot tables", 41), "https://mirklurk.wiki/w/Magus_Clay_(boss)");
   assertEquals(entityWiki("Magus Clay"), "https://mirklurk.wiki/w/Magus_Clay");
+});
+
+Deno.test("wiki: 1.0.5.0 items have published pictures without changing historical availability", () => {
+  for (const i of [298, 299, 300, 302, 303, 304, 305, 306, 307, 308, 309]) {
+    const name = ITEM_NAMES[i];
+    assertEquals(itemWiki(name), `https://mirklurk.wiki/w/${name.replaceAll(" ", "_")}`);
+    assertEquals(itemImage(i)?.source, `${name.replaceAll(" ", "_")}_icon_(cropped).png`);
+    assert(addable(i) && hasItem("1.0.5.0", i) && hasItem("1.0.5.1", i));
+    assert(!hasItem("1.0.2.8", i), `older saves cannot add ${name} despite its published picture`);
+  }
+  assertEquals(itemImage(38)?.source, "Campfire_icon_(1.0.5.0,_cropped).png");
+  assertEquals(wikiUrl("Ancient Brewery"), "https://mirklurk.wiki/w/Ancient_Brewery");
+  assertEquals(itemImage(301), undefined);
+  assert(!addable(301));
 });
